@@ -57,9 +57,15 @@ const bodySlamRows = [
 ];
 const timberChargeRows = [
   [3,20,10,42,20,40],[6,20,10,46,20,41],[9,20,10,50,20,42],
-  [12,21,11,54,20,43],[15,21,11,59,21,43],[18,21,11,63,21,44],
-  [21,21,11,71,21,45],[24,22,12,75,21,46],[27,22,12,79,21,47],
-  [30,22,12,84,22,48],[33,22,12,88,22,49],[36,22,12,92,22,50]
+  [12,20,11,54,20,43],[15,20,11,59,21,44],[18,20,11,63,21,45],
+  [21,21,11,71,21,47],[24,21,12,75,21,48],[27,21,12,79,21,49],
+  [30,21,12,84,22,50],[33,21,12,88,22,51],[36,21,12,92,22,52],
+  [null,22,null,null,null,55],[null,22,null,null,null,58],
+  [null,22,null,null,null,61],[null,22,null,null,null,63],
+  [null,22,null,null,null,66],[null,22,null,null,null,69],
+  [null,23,null,null,null,72],[null,23,null,null,null,74],
+  [null,23,null,null,null,76],[null,23,null,null,null,78],
+  [null,23,null,null,null,80],[null,23,null,null,null,82]
 ];
 const whirlwindRows = [
   [3,5,100,24,5,500],[6,5,131,26,5,512],[9,5,162,29,5,523],
@@ -73,26 +79,34 @@ const whirlwindRows = [
   [null,null,1352,null,null,null],[null,null,1422,null,null,null]
 ];
 const auroraWaveRows = [
-  [3,15,160,10,100,12],[6,15,165,10,112,12],[9,15,171,10,123,13],
-  [12,16,176,10,135,13],[15,16,182,10,146,14],[18,16,187,10,158,14],
-  [21,16,198,10,181,15],[24,17,203,10,192,16],[27,17,208,10,204,16],
-  [30,17,214,10,215,17],[33,17,219,10,227,17],[36,17,225,10,238,18]
+  [3,15,180,10,100,12],[6,15,189,10,112,12],[9,15,197,10,123,13],
+  [12,15,206,10,135,13],[15,15,214,10,146,14],[18,15,223,10,158,14],
+  [21,16,241,10,181,15],[24,16,249,10,192,16],[27,16,258,10,204,16],
+  [30,16,266,10,215,17],[33,16,275,10,227,17],[36,16,284,10,238,18]
 ];
+const auroraWaveLaterDamage = [302,310,319,327,336,345,363,371,379,388,396,405];
+auroraWaveRows.push(...meteorRows.slice(12).map(([, cooldown, , , , maxProjectiles], index) =>
+  [null, cooldown, auroraWaveLaterDamage[index], null, null, maxProjectiles]));
 const doombellRows = [
   [3,20,9,150,60,3,6],[6,20,9,160,67,3.1,6.1],[9,20,9,169,74,3.2,6.2],
-  [12,20,10,179,81,3.3,6.3],[15,20,10,188,88,3.5,6.5],[18,20,10,198,95,3.6,6.6],
+  [12,20,9,179,81,3.3,6.3],[15,20,9,188,88,3.5,6.5],[18,20,9,198,95,3.6,6.6],
   [21,20,10,217,109,3.8,6.8],[24,20,10,227,115,3.9,6.9],[27,20,10,237,122,4,7],
   [30,20,10,246,129,4.2,7.2],[33,20,10,256,136,4.3,7.3],[36,20,10,265,143,4.4,7.4],
   [39,20,11,285,157,4.6,7.6],[42,20,11,294,164,4.7,7.7],[45,20,11,304,171,4.8,7.8],
-  [48,20,11,313,178,5,8],[51,20,11,323,185,5.1,8.1],[54,20,11,333,191,5.2,8.2]
+  [48,20,11,313,178,5,8],[51,20,11,323,185,5.1,8.1],[54,20,11,333,191,5.2,8.2],
+  [null,20,12,352,null,5.4,8.4],[null,20,12,362,null,5.5,8.5],
+  [null,20,12,371,null,5.7,8.7],[null,20,12,381,null,5.8,8.8],
+  [null,20,12,390,null,5.9,8.9],[null,20,12,400,null,6,9]
 ];
 const holyWoundsRows = [
-  [3,1,150,15,1],[6,1,160,18,1],[9,1,169,20,1],
-  [12,1,179,23,2],[15,1,188,26,2],[18,2,198,28,2],
-  [21,2,217,34,3],[24,2,227,37,3],[27,2,237,39,3],
-  [30,2,246,42,3],[33,2,256,45,4],[36,2,265,47,4],
-  [39,3,285,53,4],[42,3,294,55,4],[45,3,304,58,5],
-  [48,3,313,61,5],[51,3,323,63,5],[54,3,333,66,5]
+  [3,1,150,15,1],[6,1,160,18,1],[9,1,170,20,1],
+  [12,1,180,23,2],[15,1,190,26,2],[18,1,244,28,2],
+  [21,2,264,34,3],[24,2,274,37,3],[27,2,284,39,3],
+  [30,2,294,42,3],[33,2,304,45,4],[36,2,327,47,4],
+  [39,3,347,53,4],[42,3,357,55,4],[45,3,367,58,5],
+  [48,3,377,61,5],[51,3,387,63,5],[54,3,423,66,5],
+  [57,4,443,72,6,80],[60,4,453,74,6,80],[63,4,463,77,6,80],
+  [66,4,473,80,7,80],[69,4,483,82,7,80],[72,4,508,85,7,80]
 ];
 const bladeCircuitRows = [
   [3,15,200,42,12],[6,15,210,46,12],[9,15,219,50,13],
@@ -100,10 +114,14 @@ const bladeCircuitRows = [
   [21,17,267,71,15],[24,17,277,75,16],[27,17,287,79,16],
   [30,17,296,84,17],[33,17,306,88,17],[36,17,315,92,18]
 ];
-// Damage and slash counts for Lv.13–24 use Lv.12 temporarily until supplied.
-const bladeCircuitLaterCooldowns = [19,19,19,19,19,19,21,21,21,21,21,21];
-bladeCircuitRows.push(...bladeCircuitLaterCooldowns.map(cooldown =>
-  [null,cooldown,315,null,18]));
+const bladeCircuitTierIII = [
+  [39,19,335,100,18],[42,19,344,104,19],[45,19,354,108,19],
+  [48,19,363,113,20],[51,19,373,117,20],[54,19,383,121,21]
+];
+bladeCircuitRows.push(...bladeCircuitTierIII);
+// Tier IV damage uses Lv.12 temporarily; slash counts match Meteor Shower.
+bladeCircuitRows.push(...meteorRows.slice(18).map(row =>
+  [null,21,315,null,row[5]]));
 const bladeFuryRows = [
   [3,150,20],[6,160,22],[9,169,25],[12,179,27],[15,188,30],[18,198,32],
   [21,218,37],[24,227,40],[27,237,42],[30,246,45],[33,256,47],[36,265,50],
@@ -169,17 +187,16 @@ export const SKILL_CATALOG = {
         name: 'Doombell', damageType: 'magic', baseStat: 'MATK',
         attackElement: 'Fire',
         hitMode: 'single', damageComponent: 'initialHit',
-        // Provisional in-game estimate. Tick count/timing is intentionally unknown.
-        dot: {enabled: true, baseStat: 'MATK', scalingType: 'levelLinear',
-          basePercent: 25, percentPerLevel: 2.5, tickInterval: 1,
-          canCrit: false, provisional: true},
+        // Burn scaling and interval are supplied; total tick count remains unknown.
+        dot: {enabled: true, baseStat: 'MATK', scalingType: 'constant',
+          basePercent: 40, tickInterval: 1, canCrit: false},
         levels: rowLevels(doombellRows, ['wisRequired','aoeRadius','cooldown','damagePercent','mpCost','stunDuration','bellDuration'])
       },
       holy_wounds: {
         name: 'Holy Wounds', damageType: 'magic', baseStat: 'MATK',
         attackElement: 'Holy',
         hitMode: 'projectile', damagePercentType: 'perHit', rollPerHit: true,
-        levels: rowLevels(holyWoundsRows, ['wisRequired','cooldown','damagePercent','mpCost','maxProjectiles'])
+        levels: rowLevels(holyWoundsRows, ['wisRequired','cooldown','damagePercent','mpCost','maxProjectiles','range'])
       }
     }
   },
@@ -215,7 +232,7 @@ export const SKILL_CATALOG = {
         name: 'Blade Circuit', damageType: 'physical', baseStat: 'PATK',
         hitMode: 'multi-hit', hitUnit: 'slash', damagePercentType: 'perHit', rollPerHit: true,
         levels: rowLevels(bladeCircuitRows, ['strRequired','cooldown','damagePercent','mpCost','hits'])
-          .map(row => row.level >= 13 ? {...row, provisionalDamage: true, provisionalHits: true} : row)
+          .map(row => row.level >= 19 ? {...row, provisionalDamage: true} : row)
       },
       blade_fury: {
         name: 'Blade Fury', damageType: 'physical', baseStat: 'PATK',
