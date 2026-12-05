@@ -1,15 +1,15 @@
-import {calculate, calculateDotTick, DUAL_WIELD_WEAPONS, WEAPON_SIZE, SIZES} from './engine.js?v=20261013-defender-skills';
-import {SKILL_CATALOG, getSkill, getSkillLevel, resolveSkill, customSkill} from './skills.js?v=20261013-defender-skills';
+import {calculate, calculateDotTick, DUAL_WIELD_WEAPONS, WEAPON_SIZE, SIZES} from './engine.js?v=20261205-blade-circuit-iii';
+import {SKILL_CATALOG, getSkill, getSkillLevel, resolveSkill, customSkill} from './skills.js?v=20261205-blade-circuit-iii';
 import {ELEMENTS, MONSTER_LOCATIONS, MONSTERS, monsterDefaults} from './target-data.js?v=20260920-enchanted-forest';
 
 const $ = id => document.getElementById(id);
 const fmt = n => new Intl.NumberFormat('th-TH', {maximumFractionDigits: 2}).format(n);
-const pct = n => `${fmt(n * 100)}%`;
 const fields = [...document.querySelectorAll('[data-field]')];
 const classSelect = $('classSelect'), skillSelect = $('skillSelect'), levelSelect = $('levelSelect');
 const weapon = $('weapon');
 const dualWield = $('dualWield'), offHandWeapon = $('offHandWeapon');
 Object.keys(WEAPON_SIZE).forEach(name => weapon.add(new Option(name, name)));
+DUAL_WIELD_WEAPONS.forEach(name => offHandWeapon.add(new Option(name, name)));
 SIZES.forEach(name => $('size').add(new Option(name, name)));
 for (const element of ELEMENTS) {
   $('attackElement').add(new Option(element, element));
@@ -165,15 +165,23 @@ function read() {
       critRate: v.critRate, critDamage: v.critDamage, damageUp: v.damageUp,
       attackElement: v.attackElement, weapon: v.weapon, customWeaponSize: v.customWeaponSize,
       dualWield: v.dualWield, offHandWeapon: v.offHandWeapon,
-      ignoreDef: v.ignoreDef, raceBonus: v.raceBonus, sizeBonus: v.sizeBonus, codexBonus: v.codexBonus
+      ignoreDef: v.ignoreDef, raceBonus: v.raceBonus, sizeBonus: v.sizeBonus, codexBonus: v.codexBonus,
+      pveDamage: v.pveDamage, pvpDamage: v.pvpDamage,
+      rangedHit: skill.hitMode === 'projectile'
     },
     target: {
       def: fixedMonster?.def ?? v.def, mdef: fixedMonster?.mdef ?? v.mdef,
-      size: v.pvp ? null : (fixedMonster?.size ?? v.size),
+      size: v.pvp ? 'Medium' : (fixedMonster?.size ?? v.size),
       element: fixedMonster?.element ?? v.targetElement,
       block: fixedMonster ? 0 : v.block,
+      perfectBlock: fixedMonster ? 0 : v.perfectBlock,
       damageReduction: fixedMonster ? 0 : v.damageReduction,
       raceResistance: fixedMonster ? 0 : v.raceResistance,
+      physicalDamageTaken: fixedMonster ? 0 : v.physicalDamageTaken,
+      magicDamageTaken: fixedMonster ? 0 : v.magicDamageTaken,
+      rangedDamageTaken: fixedMonster ? 0 : v.rangedDamageTaken,
+      pveResist: fixedMonster ? 0 : v.pveResist,
+      pvpResist: v.pvpResist,
       pvp: v.pvp
     }
   };
@@ -214,7 +222,7 @@ function renderSkillInfo(skill, result) {
     parts.push(`Base damage per Hit ${fmt(result.baseSkillDamage)}`);
   }
   if (skill.cooldown != null) parts.push(`Cooldown ${fmt(skill.cooldown)}`);
-  if (skill.metadata?.provisionalDamage) parts.push('⚠️ Damage และจำนวน Slash ของ Lv.13–24 ใช้ค่า Lv.12 ชั่วคราว');
+  if (skill.metadata?.provisionalDamage) parts.push('⚠️ Damage ของ Lv.19–24 ใช้ค่า Lv.12 ชั่วคราว');
   if (skill.mpCost != null) parts.push(`MP ${fmt(skill.mpCost)}`);
   if (skill.metadata?.tier) parts.push(`Tier ${skill.metadata.tier}`);
   if (skill.metadata?.intRequired != null) parts.push(`INT ${skill.metadata.intRequired}`);
@@ -222,6 +230,7 @@ function renderSkillInfo(skill, result) {
   if (skill.metadata?.vitRequired != null) parts.push(`VIT ${skill.metadata.vitRequired}`);
   if (skill.metadata?.strRequired != null) parts.push(`STR ${skill.metadata.strRequired}`);
   if (skill.metadata?.radius != null) parts.push(`Radius ${skill.metadata.radius}`);
+  if (skill.metadata?.range != null) parts.push(`Range ${skill.metadata.range}`);
   if (skill.metadata?.aoe != null) parts.push(`AoE ${skill.metadata.aoe}`);
   if (skill.metadata?.aoeRadius != null) parts.push(`AoE Radius ${skill.metadata.aoeRadius}`);
   if (skill.metadata?.rootChance != null) parts.push(`Root ${skill.metadata.rootChance}% / ${skill.metadata.rootDuration}s`);
@@ -234,7 +243,7 @@ function renderSkillInfo(skill, result) {
   if (skill.metadata?.threatBonus != null) parts.push(`Threat Bonus ${skill.metadata.threatBonus}`);
   if (skill.hitMode === 'projectile') parts.push(`Max ${skill.maxProjectiles} projectiles`);
   $('skillMeta').textContent = parts.join(' · ');
-  $('skillNote').textContent = skill.dot?.enabled ? 'Initial hit and provisional DoT per tick are shown separately.' : '';
+  $('skillNote').textContent = skill.dot?.enabled ? 'Initial Hit และ Burn ต่อ Tick แสดงแยกกัน' : '';
   $('skillNote').hidden = !skill.dot?.enabled;
   $('customSkillFields').hidden = skill.skillId !== 'custom';
   $('projectileWrap').hidden = skill.hitMode !== 'projectile';
@@ -256,12 +265,14 @@ function render() {
   if (dot) {
     $('dotScaling').textContent = `${fmt(dot.scalingPercent)}% ${skill.dot.baseStat.replace('_', ' ')} / tick`;
     $('dotDamage').textContent = `${fmt(dot.damage.min)}–${fmt(dot.damage.max)}`;
-    $('dotInterval').textContent = `~${fmt(dot.tickInterval)} sec`;
+    $('dotInterval').textContent = `${fmt(dot.tickInterval)} sec`;
     $('dotDuration').textContent = `${fmt(dot.bellDuration)} sec`;
   }
   $('targetGrid').hidden = !input.target.pvp && !!MONSTERS[presetSelect.value];
   $('targetSizeWrap').hidden = input.target.pvp;
   $('targetSelectors').hidden = input.target.pvp;
+  $('targetPveWrap').hidden=input.target.pvp;
+  $('targetPvpWrap').hidden=!input.target.pvp;
   const monster=MONSTERS[presetSelect.value];
   $('monsterSummary').hidden = input.target.pvp || !monster;
   if (monster && !input.target.pvp) {
@@ -288,16 +299,10 @@ function render() {
   $('avgRange').textContent = skill.hitMode === 'multi-hit'
     ? `ช่วงค่าเฉลี่ยตาม Roll ต่อ Hit: ${fmt(r.averageMin)}–${fmt(r.averageMax)} · รวม ${r.hits} Hit: ${fmt(r.totalMin)}–${fmt(r.totalMax)}`
     : `ช่วงค่าเฉลี่ยตาม Roll: ${fmt(r.averageMin)}–${fmt(r.averageMax)}`;
-  $('defInfo').textContent = `${r.damageType === 'magic' ? 'MDEF ×2' : 'DEF'} ${fmt(r.defenseBeforeIgnore)} → หลัง IGN ${fmt(r.effectiveDefense)} → ลด ${pct(r.defenseReduction)}`;
-  $('sizeInfo').textContent = input.target.pvp
-    ? `Weapon Size และ Damage vs Size: N/A (PvP)${r.dualWield ? ' · Dual Wield ต่อ Swing ×0.8' : ''}`
-    : r.dualWield
-      ? `Dual Wield — Weapon Size: ${input.attacker.weapon} ${fmt(r.mainHandSizePct)}% + ${input.attacker.offHandWeapon} ${fmt(r.offHandSizePct)}% ÷ 2 = ${fmt(r.sizePct)}% · ต่อ Swing ×0.8`
-      : `${input.attacker.weapon} vs ${input.target.size}: ${fmt(r.sizePct)}%`;
   $('breakdown').innerHTML = r.normalPath.map((step, i) =>
-    `<tr><td><span class="step">${String(i+1).padStart(2,'0')}</span>${step.label}${step.label === 'Element' ? `<br><small>${input.attacker.attackElement} → ${input.target.element} (${fmt(r.elementPercent)}%)</small>` : step.label === 'Dual Wield' && r.dualWield ? `<br><small>Main Hand: 80% · Off Hand: 80%</small>` : step.label === 'Weapon Size' && r.dualWield && !input.target.pvp ? `<br><small>Main ${fmt(r.mainHandSizePct)}% · Off ${fmt(r.offHandSizePct)}% · Average ${fmt(r.sizePct)}%</small>` : ''}</td><td>${input.target.pvp && ['Weapon Size','Size bonus'].includes(step.label) ? 'N/A (PvP)' : `×${fmt(step.factor)}${step.label === 'PvP' && input.target.pvp ? ' (÷10)' : ''}`}</td><td>${fmt(step.value)}</td><td>${['Damage Base','Damage Roll','Dual Wield','Skill'].includes(step.label) ? '' : fmt(r.criticalPath[i].value)}</td></tr>`
+    `<tr><td><span class="step">${String(i+1).padStart(2,'0')}</span>${step.label}${step.label === 'Element' ? `<br><small>${input.attacker.attackElement} → ${input.target.element} (${fmt(r.elementPercent)}%)</small>` : step.label === 'Dual Wield' && r.dualWield ? `<br><small>Main Hand: 80% · Off Hand: 80%</small>` : step.label === 'Weapon Size' && r.dualWield ? `<br><small>Main ${fmt(r.mainHandSizePct)}% · Off ${fmt(r.offHandSizePct)}% · Average ${fmt(r.sizePct)}%${input.target.pvp ? ' · PvP Medium' : ''}</small>` : step.label === 'Weapon Size' && input.target.pvp ? `<br><small>PvP target: Medium</small>` : step.label === 'Size bonus' && input.target.pvp ? `<br><small>PvP target: Medium</small>` : ''}</td><td>×${fmt(step.factor)}${step.label === 'PvP' && input.target.pvp ? ' (÷10)' : ''}</td><td>${fmt(step.value)}</td><td>${['Damage Base','Damage Roll','Dual Wield','Skill'].includes(step.label) ? '' : fmt(r.criticalPath[i].value)}</td></tr>`
   ).join('');
-  $('critNote').textContent = `ค่าเฉลี่ย = Normal × ${fmt((1-r.critRate)*100)}% + Critical × ${fmt(r.critRate*100)}%`;
+  $('critNote').textContent = `ค่าเฉลี่ย = Normal × ${fmt((1-r.critRate)*100)}% + Critical × ${fmt(r.critRate*100)}%${r.perfectBlockChance || r.blockChance ? ' · รวมโอกาส Block แล้ว' : ''}`;
 }
 classSelect.addEventListener('change', () => {
   syncClassPicker();
@@ -317,8 +322,13 @@ let previousPreset=DEFAULT_MONSTER_ID;
 function targetSnapshot() {
   return {
     size:$('size').value,def:$('targetDef').value,mdef:$('targetMdef').value,element:$('targetElement').value,
-    block:$('targetBlock').value,damageReduction:$('targetDamageReduction').value,
-    raceResistance:$('targetRaceResistance').value
+    block:$('targetBlock').value,perfectBlock:$('targetPerfectBlock').value,damageReduction:$('targetDamageReduction').value,
+    raceResistance:$('targetRaceResistance').value,
+    physicalDamageTaken:$('targetPhysicalDamageTaken').value,
+    magicDamageTaken:$('targetMagicDamageTaken').value,
+    rangedDamageTaken:$('targetRangedDamageTaken').value,
+    pveResist:$('targetPveResist').value,
+    pvpResist:$('targetPvpResist').value
   };
 }
 function setTarget(snapshot) {
@@ -327,8 +337,14 @@ function setTarget(snapshot) {
   $('targetMdef').value=snapshot.mdef;
   $('targetElement').value=snapshot.element;
   $('targetBlock').value=snapshot.block ?? 0;
+  $('targetPerfectBlock').value=snapshot.perfectBlock ?? 0;
   $('targetDamageReduction').value=snapshot.damageReduction ?? 0;
   $('targetRaceResistance').value=snapshot.raceResistance ?? 0;
+  $('targetPhysicalDamageTaken').value=snapshot.physicalDamageTaken ?? 0;
+  $('targetMagicDamageTaken').value=snapshot.magicDamageTaken ?? 0;
+  $('targetRangedDamageTaken').value=snapshot.rangedDamageTaken ?? 0;
+  $('targetPveResist').value=snapshot.pveResist ?? 0;
+  $('targetPvpResist').value=snapshot.pvpResist ?? 0;
 }
 presetSelect.addEventListener('change', () => {
   const monster=monsterDefaults(presetSelect.value);
@@ -359,8 +375,9 @@ $('pvp').addEventListener('change', () => {
   render();
 });
 fields.filter(el => ![classSelect, skillSelect, levelSelect, locationSelect, presetSelect, $('pvp')].includes(el)).forEach(el => el.addEventListener('input', () => {
-  if (['critRate', 'critDamage', 'damageUp'].includes(el.dataset.field) && el.value !== '' && Number(el.value) > Number(el.max)) {
-    el.value = el.max;
+  if (el.type === 'number' && el.value !== '') {
+    if (el.max !== '' && Number(el.value) > Number(el.max)) el.value = el.max;
+    if (el.min !== '' && Number(el.value) < Number(el.min)) el.value = el.min;
   }
   render();
 }));
