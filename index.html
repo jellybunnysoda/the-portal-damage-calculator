@@ -68,11 +68,12 @@
             <label>Element<select data-field="attackElement" id="attackElement"></select></label>
             <label>Main Hand Weapon<select data-field="weapon" id="weapon"></select></label>
             <label id="dualWieldWrap" class="check dualWieldToggle"><input data-field="dualWield" id="dualWield" type="checkbox">Dual Wield <small>ต่อ Swing ×0.8</small></label>
-            <label id="offHandWrap" hidden>Off Hand Weapon<select data-field="offHandWeapon" id="offHandWeapon"><option value="1H Sword">1H Sword</option><option value="1H Dagger">1H Dagger</option></select></label>
+            <label id="offHandWrap" hidden>Off Hand Weapon<select data-field="offHandWeapon" id="offHandWeapon"></select></label>
             <div id="dualWieldInfo" class="dualWieldInfo" hidden><strong>Dual Wield — Weapon Size</strong><span>ค่า Weapon Size ของ Main Hand และ Off Hand จะถูกนำมาเฉลี่ยกันตามขนาดเป้าหมาย</span><code>(Main Hand + Off Hand) ÷ 2</code></div>
             <label id="customWrap" hidden>Weapon Size %<input data-field="customWeaponSize" type="number" min="0" value="100"></label>
             <label>IGN DEF % <small>สูงสุด 70%</small><input data-field="ignoreDef" type="number" min="0" max="70" value="0"></label>
           </div><div class="subheading bonusHeading"><span>Bonus</span><small>⚠️ กรอกเฉพาะค่าที่ได้รับจาก SS Race / SS Size / Codex ฺ</small></div><div class="grid three"><label>Race %<input data-field="raceBonus" type="number" min="0" value="0"></label><label>Size %<input data-field="sizeBonus" type="number" min="0" value="0"></label><label>Codex %<input data-field="codexBonus" type="number" min="0" value="0"></label></div>
+          <div class="grid"><label>PvE Dmg % <small>สูงสุด 50%</small><input data-field="pveDamage" type="number" min="0" max="50" value="0"></label><label>PvP Dmg % <small>สูงสุด 50%</small><input data-field="pvpDamage" type="number" min="0" max="50" value="0"></label></div>
         </section>
         <section class="panel" id="targetSection"><div class="sectionTitle"><span class="num">02</span><h2>Target</h2><small>ข้อมูลเป้าหมาย</small></div>
           <div class="grid targetSelectors" id="targetSelectors">
@@ -83,15 +84,21 @@
             <div class="monsterPortrait"><img id="monsterIcon" alt="" width="96" height="96"><span id="monsterFallback" class="monsterFallback" aria-hidden="true" hidden>✦</span></div>
             <div class="monsterDetails"><strong id="monsterName"></strong><span id="monsterStats"></span></div>
           </div>
-          <label class="check targetPvp"><input data-field="pvp" id="pvp" type="checkbox">PvP <small>ดาเมจ ÷10</small></label>
+          <label class="check targetPvp"><input data-field="pvp" id="pvp" type="checkbox">PvP <small>เป้าหมาย Medium · Weapon Size และ Size bonus มีผล · ดาเมจ ÷10</small></label>
           <div class="grid targetGrid" id="targetGrid">
             <label id="targetSizeWrap">ขนาด<select data-field="size" id="size"></select></label>
             <label>Target Element<select data-field="targetElement" id="targetElement"></select></label>
             <label>DEF<input data-field="def" id="targetDef" type="number" min="0" value="0"></label>
             <label>MDEF<input data-field="mdef" id="targetMdef" type="number" min="0" value="50"></label>
-            <label>Block %<input data-field="block" id="targetBlock" type="number" min="0" max="100" value="0"></label>
+            <label>P.Block % <small>Perfect Block · สูงสุด 60%</small><input data-field="perfectBlock" id="targetPerfectBlock" type="number" min="0" max="60" value="0"></label>
+            <label>Block chance %<input data-field="block" id="targetBlock" type="number" min="0" max="100" value="0"></label>
             <label>Damage Reduction %<input data-field="damageReduction" id="targetDamageReduction" type="number" min="0" max="100" value="0"></label>
             <label>Race Resistance %<input data-field="raceResistance" id="targetRaceResistance" type="number" min="0" max="100" value="0"></label>
+            <label>Physical Damage Taken % <small>−50 ถึง +50%</small><input data-field="physicalDamageTaken" id="targetPhysicalDamageTaken" type="number" min="-50" max="50" value="0"></label>
+            <label>Magic Damage Taken % <small>−50 ถึง +50%</small><input data-field="magicDamageTaken" id="targetMagicDamageTaken" type="number" min="-50" max="50" value="0"></label>
+            <label>Ranged Damage Taken % <small>−50 ถึง +50%</small><input data-field="rangedDamageTaken" id="targetRangedDamageTaken" type="number" min="-50" max="50" value="0"></label>
+            <label id="targetPveWrap">PvE Resist % <small>สูงสุด 50%</small><input data-field="pveResist" id="targetPveResist" type="number" min="0" max="50" value="0"></label>
+            <label id="targetPvpWrap" hidden>PvP Resist % <small>สูงสุด 50%</small><input data-field="pvpResist" id="targetPvpResist" type="number" min="0" max="50" value="0"></label>
           </div><button type="button" id="reset">↺ รีเซ็ตค่าเริ่มต้น</button>
         </section>
       </form>
@@ -99,8 +106,8 @@
         <div class="artCrop resultsArt" aria-hidden="true"><img src="./assets/ui.png" alt="" width="1536" height="1024"></div>
         <section class="heroResult"><div class="resultTop"><span id="averageLabel">✦ ค่าเฉลี่ยต่อ Hit</span><span class="live">● ผลลัพธ์</span></div><div class="big" id="average">0</div><div id="critNote" class="formula"></div><div class="resultMini"><div><span>NORMAL HIT</span><strong id="normal">0</strong></div><div><span>CRITICAL HIT</span><strong id="critical">0</strong></div></div></section>
         <section class="panel roll"><div class="sectionTitle"><span class="num">03</span><h2>Damage Roll</h2><small>90–110%</small></div><div class="range"><div><span>ต่ำสุด / Hit</span><strong id="min">0</strong></div><div><span>สูงสุด / Hit</span><strong id="max">0</strong></div></div><p id="avgRange"></p><div id="projectileMetrics" class="projectileMetrics" hidden><div><span>Damage per Projectile (ก่อนตัวคูณอื่น)</span><strong id="baseProjectileDamage">0</strong></div><div><span>Average Damage per Projectile</span><strong id="averageProjectileDamage">0</strong></div><div><span>Maximum possible projectiles</span><strong id="maxPossibleProjectiles">0</strong></div></div><div class="total"><span><span id="totalLabel">Total Expected Damage</span> <b id="hitsOut"></b></span><strong id="total">0</strong></div></section>
-        <section class="panel" id="dotPanel" hidden><div class="sectionTitle"><span class="num">✦</span><h2>Damage over Time</h2><small>Doombell</small></div><div class="dotMetrics"><div><span>DoT Scaling</span><strong id="dotScaling">0%</strong></div><div><span>Damage / Tick <small>คาดการณ์ที่ Roll 90–110%</small></span><strong id="dotDamage">0</strong></div><div><span>Tick Interval</span><strong id="dotInterval">0</strong></div><div><span>Bell Duration</span><strong id="dotDuration">0</strong></div></div><p class="foot">DoT formula is currently based on in-game testing and may be updated. Tick count is not confirmed; full-duration DoT total is not included. DoT does not Crit in this provisional model.</p></section>
-        <section class="panel details"><div class="sectionTitle"><span class="num">04</span><h2 id="breakdownTitle">Formula breakdown</h2></div><p id="sizeInfo" class="info"></p><p id="defInfo" class="info"></p><div class="tableWrap"><table><thead><tr><th>ขั้นตอน</th><th>ตัวคูณ</th><th>Normal</th><th>Critical</th></tr></thead><tbody id="breakdown"></tbody></table></div><p class="foot">ใช้ทศนิยมตลอดทาง ผลจริงในเกมอาจต่างจากการปัดเศษลงระหว่างขั้น</p></section>
+        <section class="panel" id="dotPanel" hidden><div class="sectionTitle"><span class="num">✦</span><h2>Damage over Time</h2><small>Doombell</small></div><div class="dotMetrics"><div><span>Burn Scaling</span><strong id="dotScaling">0%</strong></div><div><span>Damage / Tick <small>คาดการณ์ที่ Roll 90–110%</small></span><strong id="dotDamage">0</strong></div><div><span>Tick Interval</span><strong id="dotInterval">0</strong></div><div><span>Bell Duration</span><strong id="dotDuration">0</strong></div></div><p class="foot">Burn 40% ทุก 1 วินาที · จำนวน Tick ตลอดระยะเวลายังไม่ยืนยัน จึงไม่รวมดาเมจ DoT ทั้งหมด · แบบจำลองนี้ไม่คิด Crit ของ Burn</p></section>
+        <section class="panel details"><div class="sectionTitle"><span class="num">04</span><h2 id="breakdownTitle">Formula breakdown</h2></div><p class="info">ลำดับการคำนวณความเสียหาย</p><div class="tableWrap"><table><thead><tr><th>ขั้นตอน</th><th>ตัวคูณ</th><th>Normal</th><th>Critical</th></tr></thead><tbody id="breakdown"></tbody></table></div><p class="foot">ใช้ทศนิยมตลอดทาง ผลจริงในเกมอาจต่างจากการปัดเศษลงระหว่างขั้น</p></section>
       </div>
     </div>
     <footer><span>THE PORTAL · Damage engine v1</span><button type="button" id="tutorialReplay" class="tutorialReplay">? ดูวิธีใช้</button></footer>
@@ -122,6 +129,6 @@
     </div>
   </section>
 </div>
-<script type="module" src="./app.js?v=20261013-defender-skills"></script>
+<script type="module" src="./app.js?v=20261205-blade-circuit-iii"></script>
 <script type="module" src="./tutorial.js?v=20260925-sticky-nav"></script>
 </body></html>
