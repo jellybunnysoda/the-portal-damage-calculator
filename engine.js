@@ -1,4 +1,4 @@
-import {BASE_STAT_FIELDS} from './skills.js?v=20261013-defender-skills';
+import {BASE_STAT_FIELDS} from './skills.js?v=20261205-blade-circuit-iii';
 import {elementMatchupPercent} from './target-data.js?v=20260920-0134';
 
 export const WEAPON_SIZE = {
@@ -8,7 +8,7 @@ export const WEAPON_SIZE = {
 };
 export const SIZES = ['Small','Medium','Large'];
 export const PVP_MULTIPLIER = 0.1; // Final damage step: divide by 10 once.
-export const DUAL_WIELD_WEAPONS = ['1H Sword','1H Dagger'];
+export const DUAL_WIELD_WEAPONS = ['1H Sword','1H Dagger','1H Blunt','1H Staff'];
 export const DUAL_WIELD_MULTIPLIER = 0.8;
 const clamp = (n,min,max) => Math.min(max,Math.max(min,Number.isFinite(+n)?+n:0));
 const nonnegative = n => clamp(n,0,Number.MAX_SAFE_INTEGER);
@@ -52,11 +52,11 @@ export function calculate(input) {
   const isPvP=Boolean(t.pvp);
   const elementPercent=a.attackElement != null && t.element != null
     ? elementMatchupPercent(a.attackElement,t.element) : nonnegative(a.element ?? 100);
-  const sizeIndex=Math.max(0,SIZES.indexOf(t.size));
+  const sizeIndex=Math.max(0,SIZES.indexOf(isPvP?'Medium':t.size));
   const dualWield=Boolean(a.dualWield) && DUAL_WIELD_WEAPONS.includes(a.weapon) && DUAL_WIELD_WEAPONS.includes(a.offHandWeapon);
   const mainHandSizePct=a.weapon==='Custom'?nonnegative(a.customWeaponSize):WEAPON_SIZE[a.weapon]?.[sizeIndex] ?? 100;
   const offHandSizePct=dualWield ? WEAPON_SIZE[a.offHandWeapon][sizeIndex] : null;
-  const sizePct=isPvP ? 100 : dualWield ? (mainHandSizePct+offHandSizePct)/2 : mainHandSizePct;
+  const sizePct=dualWield ? (mainHandSizePct+offHandSizePct)/2 : mainHandSizePct;
   const defRaw=nonnegative(magical?t.mdef:t.def);
   const defenseBeforeIgnore=defRaw*(magical?2:1);
   const ignore=clamp(a.ignoreDef,0,70)/100;
@@ -65,14 +65,29 @@ export function calculate(input) {
   const critRate=skill.canCrit === false ? 0 : clamp(a.critRate,0,85)/100;
   const maxProjectiles=skill.maxProjectiles == null ? null : Math.max(1,Math.floor(clamp(skill.maxProjectiles,1,999)));
   const hits=Math.max(1,Math.floor(clamp(skill.hits ?? 1,1,maxHits)));
+  const modeDamage=clamp(isPvP?a.pvpDamage:a.pveDamage,0,50)/100;
+  const modeResist=clamp(isPvP?t.pvpResist:t.pveResist,0,50)/100;
+  const damageTaken=clamp(magical?t.magicDamageTaken:t.physicalDamageTaken,-50,50)/100;
+  const rangedTaken=a.rangedHit?clamp(t.rangedDamageTaken,-50,50)/100:0;
+  const perfectBlockChance=clamp(t.perfectBlock,0,60)/100;
+  const blockChance=clamp(t.block,0,100)/100;
+  const blockCutMin=magical?.3:.4;
+  const blockCutMax=magical?.4:.5;
+  const blockCutAverage=(blockCutMin+blockCutMax)/2;
+  // Perfect Block is tested first. A normal block can only occur on a surviving hit.
+  const blockExpectedFactor=(1-perfectBlockChance)*(1-blockChance*blockCutAverage);
   const stages=[
     ['Damage Base',1],['Damage Roll',1],['Dual Wield',dualWield?DUAL_WIELD_MULTIPLIER:1],['Skill',percentPerHit/100],
     ['Critical',1],['Damage Up',1+clamp(a.damageUp,0,150)/100],
     ['Element',elementPercent/100],['Weapon Size',sizePct/100],
-    ['DEF / MDEF',1-defenseReduction],['Block',1-clamp(t.block,0,100)/100],
+    ['DEF / MDEF',1-defenseReduction],['Block',blockExpectedFactor],
     ['Damage Reduction',1-clamp(t.damageReduction,0,100)/100],
+    [magical?'Magic Damage Taken':'Physical Damage Taken',1+damageTaken],
+    ['Ranged Damage Taken',1+rangedTaken],
+    [isPvP?'PvP Damage':'PvE Damage',1+modeDamage],
+    [isPvP?'PvP Resist':'PvE Resist',1-modeResist],
     ['Race bonus',1+nonnegative(a.raceBonus)/100],
-    ['Size bonus',isPvP?1:1+nonnegative(a.sizeBonus)/100],
+    ['Size bonus',1+nonnegative(a.sizeBonus)/100],
     ['Race Resistance',1-clamp(t.raceResistance,0,100)/100],
     ['Codex',1+nonnegative(a.codexBonus)/100],
     ['PvP',t.pvp?PVP_MULTIPLIER:1]
@@ -94,10 +109,16 @@ export function calculate(input) {
   const highAverage=highNormal*(1-critRate)+highCritical*critRate;
   const averageMin=Math.min(lowAverage,highAverage);
   const averageMax=Math.max(lowAverage,highAverage);
+  const blockOutcomes=[];
+  if (blockChance<1) blockOutcomes.push(1);
+  if (blockChance>0) blockOutcomes.push(1-blockCutMin,1-blockCutMax);
+  if (perfectBlockChance>0) blockOutcomes.push(0);
+  const possibleHits=[lowNormal,lowCritical,highNormal,highCritical]
+    .flatMap(value=>blockOutcomes.map(factor=>value/blockExpectedFactor*factor));
   return {
     normal,critical,average,
-    min:Math.min(lowNormal,lowCritical,highNormal,highCritical),
-    max:Math.max(lowNormal,lowCritical,highNormal,highCritical),
+    min:Math.min(...possibleHits),
+    max:Math.max(...possibleHits),
     averageMin,averageMax,hits,maxHits,maxProjectiles,total:average*hits,
     totalMin:averageMin*hits,totalMax:averageMax*hits,
     baseStatValue:attack,baseSkillDamage:attack*percentPerHit/100,
@@ -106,15 +127,17 @@ export function calculate(input) {
     damageType:skill.damageType,baseStat:skill.baseStat,
     normalPath,criticalPath,critRate,defenseBeforeIgnore,effectiveDefense,defenseReduction,sizePct,
     dualWield,dualWieldMultiplier:dualWield?DUAL_WIELD_MULTIPLIER:1,mainHandSizePct,
-    offHandSizePct,isWeaponSizeApplied:!isPvP,ignore,elementPercent
+    offHandSizePct,isWeaponSizeApplied:true,ignore,elementPercent,
+    perfectBlockChance,blockChance,blockCutMin,blockCutMax,blockExpectedFactor
   };
 }
 
 function dotTickInput(input) {
   const dot=input.skill?.dot;
   if (!dot?.enabled) return null;
-  if (dot.scalingType !== 'levelLinear') throw new Error(`Unknown DoT scaling: ${dot.scalingType}`);
-  const damagePercent=dot.basePercent+(input.skill.level-1)*dot.percentPerLevel;
+  if (!['constant','levelLinear'].includes(dot.scalingType)) throw new Error(`Unknown DoT scaling: ${dot.scalingType}`);
+  const damagePercent=dot.scalingType === 'constant'
+    ? dot.basePercent : dot.basePercent+(input.skill.level-1)*dot.percentPerLevel;
   return {
     ...input,
     skill: {
@@ -153,7 +176,17 @@ export function simulateHits(input, random=Math.random) {
   const hits=Array.from({length:result.hits},(_,index)=>{
     const roll=sharedRoll ?? .9 + random()*.2;
     const critical=random()<result.critRate;
-    return {index:index+1,roll,critical,damage:(critical?result.critical:result.normal)*roll};
+    let blockFactor=1;
+    let block='none';
+    if (result.perfectBlockChance>0 && random()<result.perfectBlockChance) {
+      blockFactor=0;
+      block='perfect';
+    } else if (result.blockChance>0 && random()<result.blockChance) {
+      blockFactor=1-(result.blockCutMin+random()*(result.blockCutMax-result.blockCutMin));
+      block='normal';
+    }
+    return {index:index+1,roll,critical,block,
+      damage:(critical?result.critical:result.normal)*roll*blockFactor/result.blockExpectedFactor};
   });
   return {hits,total:hits.reduce((sum,hit)=>sum+hit.damage,0)};
 }
