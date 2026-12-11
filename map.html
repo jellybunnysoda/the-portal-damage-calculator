@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Goblin Junkyard Map · The Portal</title>
+  <link rel="stylesheet" href="./style.css?v=20260925-sticky-nav">
+  <link rel="stylesheet" href="./map.css?v=20261211-map-controls">
+</head>
+<body class="mapBody">
+  <nav class="stickyNav" aria-label="เมนูหลัก"><div class="stickyNavInner">
+    <a class="stickyBrand" href="./index.html"><span>✦</span><strong>THE PORTAL</strong></a>
+    <div class="stickyLinks"><a href="./index.html">Damage Calculator</a><a href="./map.html" aria-current="page">Map</a></div>
+  </div></nav>
+  <main class="mapPage">
+    <header class="mapTitle"><p class="eyebrow">THE PORTAL · MAP</p><h1 id="mapTitle">Goblin Junkyard</h1><p id="mapLevel">Lv.10 - 28</p></header>
+    <div class="mapLayout">
+      <aside class="panel mapControls">
+        <div class="sectionTitle"><span class="num">01</span><h2>มอนสเตอร์</h2></div>
+        <div id="monsterSearchWrap"><label for="monsterSearch">ค้นหาชื่อ</label><input id="monsterSearch" type="search" placeholder="ค้นหามอนสเตอร์"></div>
+        <div id="monsterList" class="monsterList" role="group" aria-label="เลือกมอนสเตอร์"></div>
+        <p id="monsterEmpty" class="mapEmpty" hidden>ยังไม่มีข้อมูลมอนสเตอร์ในแผนที่นี้</p>
+        <button id="showAll" type="button" class="secondaryButton">แสดงทุกชนิด</button>
+        <div id="editingControls" hidden>
+        <div class="sectionTitle editTitle"><span class="num">02</span><h2>จัดตำแหน่ง</h2></div>
+        <p class="mapHelp">เลือกมอนสเตอร์แล้วกด “เพิ่มจุด” จากนั้นคลิกบนแผนที่ ลากภาพเพื่อย้ายตำแหน่ง</p>
+        <label class="monsterSizeControl" for="monsterSize">ขนาดภาพมอนสเตอร์ <output id="monsterSizeValue">30 px</output><input id="monsterSize" type="range" min="16" max="72" step="2" value="30"></label>
+        <button id="addMarker" type="button" disabled>เพิ่มจุด</button>
+        <button id="removeMarker" type="button" class="secondaryButton" disabled>ลบจุดที่เลือก</button>
+        <p id="mapStatus" class="mapStatus" role="status" aria-live="polite">ยังไม่มีจุดที่จัดวาง</p>
+        <div class="mapDataActions"><button id="exportMarkers" type="button" class="secondaryButton">ดาวน์โหลดตำแหน่ง</button><label class="importButton">นำเข้าตำแหน่ง<input id="importMarkers" type="file" accept="application/json,.json" hidden></label></div>
+        <p class="mapHint">ตัวอย่างนี้บันทึกตำแหน่งในเบราว์เซอร์เครื่องนี้ ดาวน์โหลดไฟล์ JSON เพื่อเก็บหรือส่งต่อ</p>
+        </div>
+      </aside>
+      <section class="panel mapPanel" aria-label="แผนที่ Goblin Junkyard">
+        <div class="mapToolbar"><strong id="selectionLabel">แสดงทุกชนิด</strong><div class="mapToolbarControls"><label for="mapSelect">แผนที่ <select id="mapSelect"><option value="goblin_junkyard">Goblin Junkyard</option><option value="cogtown">Cogtown</option><option value="enchanted_forest">Enchanted Forest</option></select></label><label for="zoom">ซูม <input id="zoom" type="range" min="1" max="4" step="0.1" value="1"><output id="zoomValue">100%</output></label></div></div>
+        <div id="mapViewport" class="mapViewport"><div id="mapStage" class="mapStage"><img id="mapImage" src="./assets/goblinjunkyard_map.webp" alt="แผนที่ Goblin Junkyard แบบไม่มีมอนสเตอร์" width="4096" height="2304" draggable="false"><div id="markerLayer" class="markerLayer"></div></div></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./map.js?v=20261211-map-controls"></script>
+</body>
+</html>
