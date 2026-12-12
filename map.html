@@ -6,12 +6,22 @@
   <title>Goblin Junkyard Map · The Portal</title>
   <link rel="stylesheet" href="./style.css?v=20260925-sticky-nav">
   <link rel="stylesheet" href="./map.css?v=20261211-map-controls">
+  <link rel="stylesheet" href="./sticky-nav.css?v=20261212-compact">
 </head>
 <body class="mapBody">
-  <nav class="stickyNav" aria-label="เมนูหลัก"><div class="stickyNavInner">
+  <nav class="stickyNav" aria-label="เมนูหลัก">
+  <div class="stickyNavInner">
     <a class="stickyBrand" href="./index.html"><span>✦</span><strong>THE PORTAL</strong></a>
-    <div class="stickyLinks"><a href="./index.html">Damage Calculator</a><a href="./map.html" aria-current="page">Map</a></div>
-  </div></nav>
+    <div class="stickyLinks">
+      <a href="./index.html#playerSection"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 20c.4-4 2.7-6 7-6s6.6 2 7 6M4 10l2-5 2 2M20 10l-2-5-2 2"/></svg></span><span>Player</span></a>
+      <a href="./index.html#targetSection"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></span><span>Target</span></a>
+      <a href="./index.html#resultsSection"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16v-4m6 4V6m6 10V9M4 8l4-3 4 2 7-4"/></svg></span><span>Results</span></a>
+      <a href="./stat-planner.html"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8M8 18h5"/></svg></span><span>Stat &amp; Skill Book</span></a>
+      <a href="./map.html" aria-current="page"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/><circle cx="13" cy="10" r="1.5"/></svg></span><span>Map</span></a>
+      <a href="./index.html#tutorial"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.3-2.5 4M12 18h.01"/></svg></span><span>วิธีใช้</span></a>
+    </div>
+  </div>
+</nav>
   <main class="mapPage">
     <header class="mapTitle"><p class="eyebrow">THE PORTAL · MAP</p><h1 id="mapTitle">Goblin Junkyard</h1><p id="mapLevel">Lv.10 - 28</p></header>
     <div class="mapLayout">
