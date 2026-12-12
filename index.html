@@ -7,18 +7,19 @@
   <meta name="description" content="คำนวณความเสียหาย The Portal พร้อมค่าเฉลี่ย Critical และ breakdown ทุกขั้น">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23533627'/%3E%3Cpath d='M11 49 32 9l21 40-21-9z' fill='%23f5bd61' stroke='%232f1d17' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css?v=20260925-sticky-nav">
+  <link rel="stylesheet" href="./sticky-nav.css?v=20261212-compact">
 </head>
 <body>
 <nav class="stickyNav" aria-label="เมนูทางลัด">
   <div class="stickyNavInner">
     <a class="stickyBrand" href="#top" aria-label="กลับไปด้านบน"><span>✦</span><strong>THE PORTAL</strong></a>
     <div class="stickyLinks">
-      <a href="#playerSection"><span>01</span> Player</a>
-      <a href="#targetSection"><span>02</span> Target</a>
-      <a href="#resultsSection"><span>03</span> Results</a>
-      <a href="./stat-planner.html">Stat &amp; Skill Book</a>
-      <a href="./map.html">Map</a>
-      <button type="button" id="topTutorial">? วิธีใช้</button>
+      <a href="#playerSection" data-nav-section="playerSection" aria-current="location"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 20c.4-4 2.7-6 7-6s6.6 2 7 6M4 10l2-5 2 2M20 10l-2-5-2 2"/></svg></span><span>Player</span></a>
+      <a href="#targetSection" data-nav-section="targetSection"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></span><span>Target</span></a>
+      <a href="#resultsSection" data-nav-section="resultsSection"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16v-4m6 4V6m6 10V9M4 8l4-3 4 2 7-4"/></svg></span><span>Results</span></a>
+      <a href="./stat-planner.html"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8M8 18h5"/></svg></span><span>Stat &amp; Skill Book</span></a>
+      <a href="./map.html"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/><circle cx="13" cy="10" r="1.5"/></svg></span><span>Map</span></a>
+      <button type="button" id="topTutorial"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.3-2.5 4M12 18h.01"/></svg></span><span>วิธีใช้</span></button>
     </div>
   </div>
 </nav>
@@ -133,4 +134,5 @@
 </div>
 <script type="module" src="./app.js?v=20261205-blade-circuit-iii"></script>
 <script type="module" src="./tutorial.js?v=20260925-sticky-nav"></script>
+<script src="./sticky-nav.js?v=20261212-compact" defer></script>
 </body></html>
