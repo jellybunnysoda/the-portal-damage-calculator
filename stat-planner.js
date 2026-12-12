@@ -61,7 +61,7 @@ function render() {
   let unlocked = 0;
   for (const name of STAT_NAMES) {
     const input = entries.get(name);
-    if (document.activeElement !== input || input.value !== '') input.value = stats[name];
+    if (document.activeElement !== input) input.value = stats[name];
     input.min = baseStats[name];
     input.max = Math.min(MAX_STAT, baseStats[name] + remaining + (stats[name] - baseStats[name]));
     const { card, level } = books.get(name);
