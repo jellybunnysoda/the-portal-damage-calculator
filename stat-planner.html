@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>html,body{background:#efd6ad}</style>
+  <meta name="theme-color" content="#e8cc9f">
+  <title>Stat &amp; Skill Book · The Portal</title>
+  <link rel="stylesheet" href="./style.css?v=20260925-sticky-nav">
+  <link rel="stylesheet" href="./sticky-nav.css?v=20261212-compact">
+  <link rel="stylesheet" href="./stat-planner.css?v=20261212-level-input">
+  <script>try{if(!sessionStorage.getItem('the-portal-loading-seen'))document.documentElement.classList.add('showSiteLoading')}catch{document.documentElement.classList.add('showSiteLoading')}</script>
+  <link rel="stylesheet" href="./loading.css?v=20261212-once">
+</head>
+<body>
+  <div id="siteLoading" class="siteLoading" role="status" aria-label="กำลังโหลด The Portal"><img src="./assets/portal-loading-logo.png" alt="THE PORTAL" width="460" height="166"></div>
+  <nav class="stickyNav" aria-label="เมนูหลัก"><div class="stickyNavInner">
+    <a class="stickyBrand" href="./index.html"><span>✦</span><strong>THE PORTAL</strong></a>
+    <div class="stickyLinks">
+      <a href="./index.html#playerSection"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 20c.4-4 2.7-6 7-6s6.6 2 7 6M4 10l2-5 2 2M20 10l-2-5-2 2"/></svg></span><span>Player</span></a>
+      <a href="./index.html#targetSection"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></span><span>Target</span></a>
+      <a href="./index.html#resultsSection"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16v-4m6 10V9M4 8l4-3 4 2 7-4"/></svg></span><span>Results</span></a>
+      <a href="./stat-planner.html" aria-current="page"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8M8 18h5"/></svg></span><span>Stat &amp; Skill Book</span></a>
+      <a href="./map.html"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/><circle cx="13" cy="10" r="1.5"/></svg></span><span>Map</span></a>
+      <a href="./index.html#tutorial"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.3-2.5 4M12 18h.01"/></svg></span><span>วิธีใช้</span></a>
+    </div>
+  </div></nav>
+  <main class="plannerPage">
+    <header class="plannerTitle"><div><p class="eyebrow">THE PORTAL · CHARACTER STATS</p><h1>Stat &amp; Skill Book</h1></div><button id="resetStats" class="plannerReset" type="button">Reset</button></header>
+    <section class="panel plannerPanel" aria-labelledby="bookHeading">
+      <div class="sectionTitle"><span class="num">01</span><h2 id="bookHeading">Skill Book</h2><div class="plannerSettings"><label class="plannerRace" for="raceSelect">Race <select id="raceSelect"></select></label><label class="plannerLevel" for="levelInput">Lv. <input id="levelInput" type="number" inputmode="numeric" min="1" max="50" step="1" value="50"></label><div class="plannerRemaining">Point <output id="remainingPoints">150</output></div></div></div>
+      <div id="bookEmpty" class="plannerBookEmpty">เพิ่ม Status ให้ถึง 3 แต้มเพื่อปลดล็อก Skill Book</div>
+      <div id="bookGallery" class="plannerBookGallery" aria-live="polite" hidden></div>
+      <div id="statEntries" class="plannerStatEntries" aria-label="Status Point"></div>
+    </section>
+  </main>
+  <script type="module" src="./stat-planner.js?v=20261212-level-input"></script>
+  <script src="./loading.js?v=20261212-once" defer></script>
+</body>
+</html>
