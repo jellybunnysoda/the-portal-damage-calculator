@@ -1,15 +1,49 @@
-import {MONSTER_CATEGORIES, MONSTERS} from './target-data.js';
-import {DEFAULT_MARKERS} from './map-positions.js';
+import {MONSTER_CATEGORIES, FOREST_MONSTER_CATEGORIES, MONSTERS} from './target-data.js';
+import {DEFAULT_MARKERS,COGTOWN_MARKERS,FOREST_MARKERS} from './map-positions.js';
 
-const STORAGE_KEY='portal-map-goblin-junkyard-v1';
+const STORAGE_KEYS={
+  goblin_junkyard:'portal-map-goblin-junkyard-v1',
+  cogtown:'portal-map-cogtown-v1',
+  enchanted_forest:'portal-map-enchanted-forest-v1'
+};
 const editable=document.body.dataset.mapEditor==='true';
-const SIZE_KEY='portal-map-goblin-junkyard-marker-size-v1';
+const SIZE_KEYS={
+  goblin_junkyard:{
+    normal:'portal-map-goblin-junkyard-marker-size-v1',
+    elite:'portal-map-goblin-junkyard-elite-size-v1',
+    miniBoss:'portal-map-goblin-junkyard-mini-boss-size-v1'
+  },
+  cogtown:{
+    normal:'portal-map-cogtown-marker-size-v1',
+    elite:'portal-map-cogtown-elite-size-v1',
+    miniBoss:'portal-map-cogtown-mini-boss-size-v1'
+  },
+  enchanted_forest:{
+    normal:'portal-map-enchanted-forest-marker-size-v1',
+    elite:'portal-map-enchanted-forest-elite-size-v1',
+    miniBoss:'portal-map-enchanted-forest-mini-boss-size-v1'
+  }
+};
+const DEFAULT_MARKER_SIZES={goblin_junkyard:30,cogtown:36,enchanted_forest:42};
+const SIZE_INPUTS={normal:['normalSize','normalSizeValue'],elite:['eliteSize','eliteSizeValue'],miniBoss:['miniBossSize','miniBossSizeValue']};
 const goblinMonsterIds=MONSTER_CATEGORIES.flatMap(category=>category.monsters.map(([id])=>id))
   .filter(id=>id!=='junk_king'&&id!=='lycaros');
+const cogtownMonsterIds=[
+  'critter_goblin','barrel_champion','buckethead_goblin','scarecrow_goblin',
+  'patch_hound','kettle_beetle','junk_king'
+];
+const forestMonsterIds=FOREST_MONSTER_CATEGORIES.flatMap(category=>category.monsters.map(([id])=>id));
+const sharedForestMonsters={
+  clinker:'splinter',nocturne:'parasol',inklash:'rootlash',
+  glasscap:'brittlecap',ghostfrog:'sagefrog',spigot:'bellrope'
+};
+const sharedForestPositions=new Set(Object.values(sharedForestMonsters));
+const miniBossIds=new Set(['tin_tortoise','junk_king','sir_brankal','queen_bakung']);
+const eliteIds=new Set(['barrel_champion','clinker','splinter','parasol','nocturne']);
 const MAPS={
   goblin_junkyard:{name:'Goblin Junkyard',subtitle:'Lv.10 - 28',image:'goblinjunkyard_map.webp',width:4096,height:2304,monsterIds:goblinMonsterIds},
-  cogtown:{name:'Cogtown',subtitle:'',image:'cogtown_map.webp',width:4096,height:2304,monsterIds:[]},
-  enchanted_forest:{name:'Enchanted Forest',subtitle:'',image:'enchantedforest_map.webp?v=20261212-forest',width:4092,height:2408,monsterIds:[]}
+  cogtown:{name:'Cogtown',subtitle:'Lv.10 - 28',image:'cogtown_map.webp',width:4096,height:2304,monsterIds:cogtownMonsterIds},
+  enchanted_forest:{name:'Enchanted Forest',subtitle:'Lv.30 - 48',image:'enchantedforest_map.webp?v=20261212-forest',width:4092,height:2408,monsterIds:forestMonsterIds}
 };
 const monsterLevels={
   cog_crab:10,
@@ -20,7 +54,21 @@ const monsterLevels={
   scarecrow_goblin:22,
   critter_goblin:24,
   buckethead_goblin:26,
-  barrel_champion:28
+  barrel_champion:28,
+  rootlash:32,
+  brittlecap:30,
+  sagefrog:38,
+  bellrope:40,
+  parasol:38,
+  splinter:48,
+  glasscap:34,
+  inklash:36,
+  ghostfrog:42,
+  spigot:44,
+  lilac:46,
+  anemone:48,
+  nocturne:38,
+  clinker:48
 };
 const $=id=>document.getElementById(id);
 const viewport=$('mapViewport');
@@ -29,50 +77,94 @@ const layer=$('markerLayer');
 const list=$('monsterList');
 const status=$('mapStatus');
 let markers=DEFAULT_MARKERS.map(marker=>({...marker}));
-let goblinMarkers=markers;
+const mapMarkers={
+  goblin_junkyard:markers,
+  cogtown:COGTOWN_MARKERS.map(marker=>({...marker})),
+  enchanted_forest:FOREST_MARKERS.map(marker=>({...marker}))
+};
 let activeMapId='goblin_junkyard';
 let monsterIds=goblinMonsterIds;
 let activeMonster=null;
 let selectedMarker=null;
 let placing=false;
 let zoom=1;
-let monsterSize=30;
+const markerSizes=Object.fromEntries(Object.entries(DEFAULT_MARKER_SIZES).map(([id,size])=>
+  [id,{normal:size,elite:Math.round(size*1.2),miniBoss:Math.round(size*1.5)}]));
 let spaceHeld=false;
 let panning=false;
 let suppressClick=false;
 let panX=0;
 let panY=0;
 
-try { monsterSize=Math.max(16,Math.min(72,Number(localStorage.getItem(SIZE_KEY))||30)); }
-catch { /* Size remains adjustable when storage is unavailable. */ }
+for(const [mapId,keys] of Object.entries(SIZE_KEYS)){
+  try {
+    const normal=Number(localStorage.getItem(keys.normal));
+    if(Number.isFinite(normal)&&normal>=16&&normal<=72) markerSizes[mapId].normal=normal;
+    for(const [group,factor] of [['elite',1.2],['miniBoss',1.5]]){
+      const saved=Number(localStorage.getItem(keys[group]));
+      markerSizes[mapId][group]=Number.isFinite(saved)&&saved>=16&&saved<=108
+        ? saved : Math.round(markerSizes[mapId].normal*factor);
+    }
+  } catch { /* Size remains adjustable when storage is unavailable. */ }
+}
 
-function validMarker(item){
-  return item && goblinMonsterIds.includes(item.monsterId) && Number.isFinite(item.x) &&
+function syncSizeControls(){
+  const sizes=markerSizes[activeMapId] ?? markerSizes.goblin_junkyard;
+  for(const [group,[inputId,outputId]] of Object.entries(SIZE_INPUTS)){
+    $(inputId).value=String(sizes[group]);
+    $(outputId).value=`${sizes[group]} px`;
+  }
+}
+
+function validMarker(item,mapId=activeMapId){
+  return item && MAPS[mapId]?.monsterIds.includes(item.monsterId) && Number.isFinite(item.x) &&
     Number.isFinite(item.y) && item.x>=0 && item.x<=100 && item.y>=0 && item.y<=100;
 }
 
-if(editable){
-  try {
-    const saved=localStorage.getItem(STORAGE_KEY);
-    if(saved!==null){
-      const parsed=JSON.parse(saved);
-      if(Array.isArray(parsed)) markers=parsed.filter(validMarker).map((item,index)=>({...item,id:String(item.id||index)}));
-    }
-  } catch { /* A blocked or stale browser store should not prevent viewing the map. */ }
+function placementMonsterId(id,mapId=activeMapId){
+  return mapId==='enchanted_forest' ? (sharedForestMonsters[id] ?? id) : id;
 }
-goblinMarkers=markers;
+
+function normalizeMarkers(items,mapId){
+  const sharedPositions=new Set();
+  return items.map((item,index)=>({...item,id:String(item.id||index),monsterId:placementMonsterId(item.monsterId,mapId)}))
+    .filter(item=>{
+      if(mapId!=='enchanted_forest'||!sharedForestPositions.has(item.monsterId)) return true;
+      const key=`${item.monsterId}:${item.x},${item.y}`;
+      if(sharedPositions.has(key)) return false;
+      sharedPositions.add(key);
+      return true;
+    });
+}
+
+if(editable){
+  for(const [mapId,key] of Object.entries(STORAGE_KEYS)){
+    try {
+      const saved=localStorage.getItem(key);
+      if(saved!==null){
+        const parsed=JSON.parse(saved);
+        if(Array.isArray(parsed)) mapMarkers[mapId]=normalizeMarkers(parsed.filter(item=>validMarker(item,mapId)),mapId);
+      }
+    } catch { /* A blocked or stale browser store should not prevent viewing the map. */ }
+  }
+}
+markers=mapMarkers.goblin_junkyard;
 
 function persist(){
-  if(!editable||activeMapId!=='goblin_junkyard') return;
-  try { localStorage.setItem(STORAGE_KEY,JSON.stringify(markers)); }
+  if(!editable||!STORAGE_KEYS[activeMapId]) return;
+  mapMarkers[activeMapId]=markers;
+  try { localStorage.setItem(STORAGE_KEYS[activeMapId],JSON.stringify(markers)); }
   catch { status.textContent='บันทึกในเบราว์เซอร์ไม่ได้ กรุณาดาวน์โหลดตำแหน่งเก็บไว้'; }
 }
 
 function updateStageSize(){
   const map=MAPS[activeMapId];
+  const sizes=markerSizes[activeMapId] ?? markerSizes.goblin_junkyard;
   const fittedWidth=Math.min(viewport.clientWidth-4,(viewport.clientHeight-4)*map.width/map.height);
   stage.style.width=`${Math.max(1,fittedWidth)*zoom}px`;
-  stage.style.setProperty('--marker-size',`${Math.round(monsterSize*zoom)}px`);
+  stage.style.setProperty('--marker-size',`${Math.round(sizes.normal*zoom)}px`);
+  stage.style.setProperty('--elite-marker-size',`${Math.round(sizes.elite*zoom)}px`);
+  stage.style.setProperty('--boss-marker-size',`${Math.round(sizes.miniBoss*zoom)}px`);
   $('zoomValue').value=`${Math.round(zoom*100)}%`;
 }
 
@@ -96,10 +188,11 @@ function setZoom(nextZoom,clientX,clientY){
 function switchMap(id){
   const map=MAPS[id];
   if(!map) return;
-  if(activeMapId==='goblin_junkyard') goblinMarkers=markers;
+  if(STORAGE_KEYS[activeMapId]) mapMarkers[activeMapId]=markers;
   activeMapId=id;
   monsterIds=map.monsterIds;
-  markers=id==='goblin_junkyard'?goblinMarkers:[];
+  markers=mapMarkers[id] ?? [];
+  syncSizeControls();
   activeMonster=null;selectedMarker=null;placing=false;
   $('monsterSearch').value='';
   $('mapTitle').textContent=map.name;
@@ -132,14 +225,17 @@ function renderList(){
       const level=document.createElement('em');level.textContent=`Lv.${monsterLevels[id]}`;
       name.append(' · ',level);
     }
-    if(id==='tin_tortoise'){
+    if(miniBossIds.has(id)){
       const type=document.createElement('em');type.textContent='Mini Boss';
       name.append(' · ',type);
+    } else if(eliteIds.has(id)){
+      const type=document.createElement('em');type.textContent='Elite';
+      name.append(' · ',type);
     }
-    const count=document.createElement('small');count.textContent=String(markers.filter(marker=>marker.monsterId===id).length);
+    const count=document.createElement('small');count.textContent=String(markers.filter(marker=>marker.monsterId===placementMonsterId(id)).length);
     button.append(icon,name,count);
     button.addEventListener('click',()=>{
-      activeMonster=id;selectedMarker=null;placing=false;render();
+      activeMonster=id;selectedMarker=null;render();
     });
     list.append(button);
   }
@@ -159,17 +255,21 @@ function pointFromEvent(event){
 function renderMarkers(){
   layer.replaceChildren();
   for(const marker of markers){
-    if(activeMonster && marker.monsterId!==activeMonster) continue;
+    if(activeMonster && marker.monsterId!==placementMonsterId(activeMonster)) continue;
+    const displayMonsterId=activeMapId==='enchanted_forest' && activeMonster &&
+      sharedForestMonsters[activeMonster]===marker.monsterId ? activeMonster : marker.monsterId;
     const button=document.createElement(editable?'button':'span');
     if(editable) button.type='button';
     button.className='mapMarker';
+    button.classList.toggle('isMiniBoss',miniBossIds.has(displayMonsterId));
+    button.classList.toggle('isElite',eliteIds.has(displayMonsterId));
     button.style.left=`${marker.x}%`;button.style.top=`${marker.y}%`;
     if(editable){
       button.classList.toggle('isSelected',selectedMarker===marker.id);
-      button.setAttribute('aria-label',`${MONSTERS[marker.monsterId].name} ตำแหน่ง ${Math.round(marker.x)}%, ${Math.round(marker.y)}%`);
-      button.title=MONSTERS[marker.monsterId].name;
+      button.setAttribute('aria-label',`${MONSTERS[displayMonsterId].name} ตำแหน่ง ${Math.round(marker.x)}%, ${Math.round(marker.y)}%`);
+      button.title=MONSTERS[displayMonsterId].name;
     } else button.setAttribute('aria-hidden','true');
-    const img=document.createElement('img');img.src=`./assets/monster_${marker.monsterId}.webp`;img.alt='';img.draggable=false;
+    const img=document.createElement('img');img.src=`./assets/monster_${displayMonsterId}.webp`;img.alt='';img.draggable=false;
     button.append(img);
     if(editable){
     button.addEventListener('pointerdown',event=>{
@@ -201,21 +301,21 @@ function render(){
   $('monsterList').hidden=!hasMonsters;
   $('monsterEmpty').hidden=hasMonsters;
   $('showAll').hidden=!hasMonsters;
-  $('editingControls').hidden=!(editable&&activeMapId==='goblin_junkyard');
+  $('editingControls').hidden=!(editable&&hasMonsters&&!!STORAGE_KEYS[activeMapId]);
   $('selectionLabel').textContent=hasMonsters?(activeMonster?MONSTERS[activeMonster].name:'แสดงทุกชนิด'):'ยังไม่มีข้อมูลมอนสเตอร์';
   $('addMarker').disabled=!activeMonster;
   $('addMarker').textContent=placing?'ยกเลิกการเพิ่มจุด':'เพิ่มจุด';
   $('removeMarker').disabled=!selectedMarker;
   stage.classList.toggle('isPlacing',placing);
   if(!markers.length) status.textContent='ยังไม่มีจุดที่จัดวาง';
-  else status.textContent=`มี ${markers.length} จุด${activeMonster?` · ${MONSTERS[activeMonster].name} ${markers.filter(m=>m.monsterId===activeMonster).length} จุด`:''}`;
+  else status.textContent=`มี ${markers.length} จุด${activeMonster?` · ${MONSTERS[activeMonster].name} ${markers.filter(m=>m.monsterId===placementMonsterId(activeMonster)).length} จุด`:''}`;
 }
 
 stage.addEventListener('click',event=>{
   if(!editable||suppressClick||spaceHeld||!placing||!activeMonster) return;
   const point=pointFromEvent(event);
-  markers.push({id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,monsterId:activeMonster,...point});
-  placing=false;persist();render();
+  markers.push({id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,monsterId:placementMonsterId(activeMonster),...point});
+  persist();render();
 });
 $('addMarker').addEventListener('click',()=>{placing=!placing;selectedMarker=null;render();});
 $('removeMarker').addEventListener('click',()=>{
@@ -227,14 +327,18 @@ $('showAll').addEventListener('click',()=>{activeMonster=null;selectedMarker=nul
 $('mapSelect').addEventListener('change',event=>switchMap(event.target.value));
 $('monsterSearch').addEventListener('input',renderList);
 $('zoom').addEventListener('input',event=>setZoom(Number(event.target.value)));
-$('monsterSize').value=String(monsterSize);
-$('monsterSizeValue').value=`${monsterSize} px`;
-$('monsterSize').addEventListener('input',event=>{
-  monsterSize=Number(event.target.value);
-  $('monsterSizeValue').value=`${monsterSize} px`;
-  updateStageSize();
-  try { localStorage.setItem(SIZE_KEY,String(monsterSize)); } catch { /* Keep the current size for this visit. */ }
-});
+syncSizeControls();
+for(const [group,[inputId,outputId]] of Object.entries(SIZE_INPUTS)){
+  $(inputId).addEventListener('input',event=>{
+    const sizes=markerSizes[activeMapId];
+    if(!sizes) return;
+    sizes[group]=Number(event.target.value);
+    $(outputId).value=`${sizes[group]} px`;
+    updateStageSize();
+    try { localStorage.setItem(SIZE_KEYS[activeMapId][group],String(sizes[group])); }
+    catch { /* Keep the current size for this visit. */ }
+  });
+}
 viewport.addEventListener('wheel',event=>{
   if(!event.deltaY) return;
   event.preventDefault();
@@ -278,17 +382,18 @@ viewport.addEventListener('pointercancel',endPan);
 window.addEventListener('resize',updateStageSize);
 
 $('exportMarkers').addEventListener('click',()=>{
-  const data={map:'goblin_junkyard',imageSize:{width:4096,height:2304},markers};
+  const map=MAPS[activeMapId];
+  const data={map:activeMapId,imageSize:{width:map.width,height:map.height},markers};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
-  const link=document.createElement('a');link.href=url;link.download='goblinjunkyard-monster-positions.json';link.click();
+  const link=document.createElement('a');link.href=url;link.download=`${activeMapId.replaceAll('_','')}-monster-positions.json`;link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 $('importMarkers').addEventListener('change',async event=>{
   const file=event.target.files?.[0];if(!file) return;
   try {
     const data=JSON.parse(await file.text());
-    if(data.map!=='goblin_junkyard'||!Array.isArray(data.markers)||!data.markers.every(validMarker)) throw new Error('invalid');
-    markers=data.markers.map((item,index)=>({...item,id:String(item.id||index)}));
+    if(data.map!==activeMapId||!Array.isArray(data.markers)||!data.markers.every(item=>validMarker(item,activeMapId))) throw new Error('invalid');
+    markers=normalizeMarkers(data.markers,activeMapId);
     selectedMarker=null;placing=false;persist();render();
   } catch { status.textContent='ไฟล์ตำแหน่งไม่ถูกต้อง'; }
   event.target.value='';

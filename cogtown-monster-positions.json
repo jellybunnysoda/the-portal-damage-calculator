@@ -1,0 +1,777 @@
+{
+  "map": "cogtown",
+  "imageSize": {
+    "width": 4096,
+    "height": 2304
+  },
+  "markers": [
+    {
+      "id": "1797758810772-c3be35pvibf",
+      "monsterId": "junk_king",
+      "x": 60.649293171226994,
+      "y": 73.73183374988429
+    },
+    {
+      "id": "1797758842061-vopcugeyxxd",
+      "monsterId": "kettle_beetle",
+      "x": 65.11434165035197,
+      "y": 57.44515412385448
+    },
+    {
+      "id": "1797758844245-fe0u7mt32ji",
+      "monsterId": "kettle_beetle",
+      "x": 64.58116382721705,
+      "y": 49.38813292603906
+    },
+    {
+      "id": "1797758889662-9fhpgv54bvo",
+      "monsterId": "buckethead_goblin",
+      "x": 61.83919844687925,
+      "y": 43.740495365044104
+    },
+    {
+      "id": "1797758898351-hjz4r4m9zw",
+      "monsterId": "buckethead_goblin",
+      "x": 60.93469900847225,
+      "y": 29.945385541053408
+    },
+    {
+      "id": "1797758903839-7bwosum34eq",
+      "monsterId": "buckethead_goblin",
+      "x": 63.55298685649253,
+      "y": 27.152510546012348
+    },
+    {
+      "id": "1797758930704-kz6qhetn5w7",
+      "monsterId": "critter_goblin",
+      "x": 59.40489579428222,
+      "y": 35.53188600767683
+    },
+    {
+      "id": "1797758931463-bsvgkso5v8n",
+      "monsterId": "critter_goblin",
+      "x": 59.360464309020976,
+      "y": 38.53350283252904
+    },
+    {
+      "id": "1797758943328-qzi0yfykq3c",
+      "monsterId": "critter_goblin",
+      "x": 57.69754312364716,
+      "y": 43.571230213829494
+    },
+    {
+      "id": "1797758943840-a8rsztinvb",
+      "monsterId": "critter_goblin",
+      "x": 57.36430648844457,
+      "y": 41.201518096824955
+    },
+    {
+      "id": "1797758965344-yw0kicz75h",
+      "monsterId": "buckethead_goblin",
+      "x": 56.41220181643719,
+      "y": 40.778355218788434
+    },
+    {
+      "id": "1797758967976-xmasl5sewk",
+      "monsterId": "buckethead_goblin",
+      "x": 56.88825415244089,
+      "y": 38.66254082860581
+    },
+    {
+      "id": "1797758968456-6k9t0egcwvw",
+      "monsterId": "buckethead_goblin",
+      "x": 55.17446574282761,
+      "y": 37.39305219449624
+    },
+    {
+      "id": "1797758973368-habv8d4pgpt",
+      "monsterId": "barrel_champion",
+      "x": 56.79304368524014,
+      "y": 34.85407492627709
+    },
+    {
+      "id": "1797758990169-5e6ldxkomuu",
+      "monsterId": "buckethead_goblin",
+      "x": 54.88883434122539,
+      "y": 30.707078721519153
+    },
+    {
+      "id": "1797759018041-w47y1pl93t",
+      "monsterId": "critter_goblin",
+      "x": 53.539939739798115,
+      "y": 43.66784740135517
+    },
+    {
+      "id": "1797759035418-9y7hnbrw9e",
+      "monsterId": "critter_goblin",
+      "x": 55.09504172394163,
+      "y": 50.224010466163925
+    },
+    {
+      "id": "1797759046434-8opqdz2so2v",
+      "monsterId": "buckethead_goblin",
+      "x": 53.14005637244692,
+      "y": 54.726435703442235
+    },
+    {
+      "id": "1797759054378-94aikreqlv7",
+      "monsterId": "scarecrow_goblin",
+      "x": 51.451659932519675,
+      "y": 58.9918911913901
+    },
+    {
+      "id": "1797759062603-li28ba2ngv",
+      "monsterId": "critter_goblin",
+      "x": 49.85212646311493,
+      "y": 61.519568517581426
+    },
+    {
+      "id": "1797759065771-u2841upauh",
+      "monsterId": "buckethead_goblin",
+      "x": 49.40781161050249,
+      "y": 59.860780272268364
+    },
+    {
+      "id": "1797759073331-gpi5snrwu2o",
+      "monsterId": "patch_hound",
+      "x": 52.34028963774454,
+      "y": 61.9935080162423
+    },
+    {
+      "id": "1797759094163-wn9oaf3yjjg",
+      "monsterId": "buckethead_goblin",
+      "x": 50.029852404159904,
+      "y": 71.70926773879022
+    },
+    {
+      "id": "1797759115620-pe68n67lbch",
+      "monsterId": "critter_goblin",
+      "x": 49.85212646311493,
+      "y": 83.0838157066512
+    },
+    {
+      "id": "1797759117220-i64t8djvxl",
+      "monsterId": "scarecrow_goblin",
+      "x": 49.541106066286225,
+      "y": 84.34765436974686
+    },
+    {
+      "id": "1797759133773-ymzmdbx3mnn",
+      "monsterId": "buckethead_goblin",
+      "x": 47.58612071479152,
+      "y": 93.58947459363391
+    },
+    {
+      "id": "1797759141061-7ucde9bwhx5",
+      "monsterId": "scarecrow_goblin",
+      "x": 49.718832007331194,
+      "y": 93.9844241758513
+    },
+    {
+      "id": "1797759154589-7ecv1aujado",
+      "monsterId": "patch_hound",
+      "x": 44.47591674650449,
+      "y": 87.82321069325994
+    },
+    {
+      "id": "1797759157085-kpwjtybxhsh",
+      "monsterId": "scarecrow_goblin",
+      "x": 45.63113536329681,
+      "y": 87.74422077681646
+    },
+    {
+      "id": "1797759162845-rqhhpeex61s",
+      "monsterId": "critter_goblin",
+      "x": 46.164313186431734,
+      "y": 83.7947249546425
+    },
+    {
+      "id": "1797759167525-m1s41wgs5o9",
+      "monsterId": "critter_goblin",
+      "x": 46.919648435872865,
+      "y": 78.50240055292942
+    },
+    {
+      "id": "1797759179318-x2ulqhn4bs",
+      "monsterId": "critter_goblin",
+      "x": 46.78635398008914,
+      "y": 69.81350974414673
+    },
+    {
+      "id": "1797759185302-4iwfvo2g5tq",
+      "monsterId": "critter_goblin",
+      "x": 44.96466308437817,
+      "y": 65.46906433975538
+    },
+    {
+      "id": "1797759191150-j13e4nr8ovc",
+      "monsterId": "critter_goblin",
+      "x": 46.83078546535038,
+      "y": 61.59855843402491
+    },
+    {
+      "id": "1797759197126-l8zw2523req",
+      "monsterId": "critter_goblin",
+      "x": 46.20874467169298,
+      "y": 56.93815336385965
+    },
+    {
+      "id": "1797759200766-lm11eidyhqr",
+      "monsterId": "critter_goblin",
+      "x": 45.63113536329681,
+      "y": 54.8054256198857
+    },
+    {
+      "id": "1797759204598-xzq3gtxopk",
+      "monsterId": "scarecrow_goblin",
+      "x": 46.29760764221547,
+      "y": 54.48946595411179
+    },
+    {
+      "id": "1797759212686-20588xb8glc",
+      "monsterId": "critter_goblin",
+      "x": 46.56419655378292,
+      "y": 49.67108105105957
+    },
+    {
+      "id": "1797759214703-oj7vl4tw1tf",
+      "monsterId": "buckethead_goblin",
+      "x": 46.34203912747671,
+      "y": 50.618960048381325
+    },
+    {
+      "id": "1797759221135-ixo0c4gg71r",
+      "monsterId": "critter_goblin",
+      "x": 44.87580011385568,
+      "y": 47.85431297285956
+    },
+    {
+      "id": "1797759250159-5dywfru2ke8",
+      "monsterId": "buckethead_goblin",
+      "x": 43.23183515918968,
+      "y": 89.71896868790343
+    },
+    {
+      "id": "1797759258792-qwl2f2mk5b",
+      "monsterId": "scarecrow_goblin",
+      "x": 41.0296462624882,
+      "y": 87.88776395718831
+    },
+    {
+      "id": "1797759267480-21oxkmbtq92",
+      "monsterId": "patch_hound",
+      "x": 41.946044453122454,
+      "y": 83.88892102979462
+    },
+    {
+      "id": "1797759272560-9lpy6f7xd1w",
+      "monsterId": "critter_goblin",
+      "x": 40.488138240749784,
+      "y": 83.74081573618744
+    },
+    {
+      "id": "1797759276640-yv6d4jv2wmn",
+      "monsterId": "buckethead_goblin",
+      "x": 40.82137394643496,
+      "y": 82.11165750650852
+    },
+    {
+      "id": "1797759309865-k6thxw8mqkf",
+      "monsterId": "scarecrow_goblin",
+      "x": 38.946923101955804,
+      "y": 61.8952849291293
+    },
+    {
+      "id": "1797759330530-h6ltqe0vqs5",
+      "monsterId": "scarecrow_goblin",
+      "x": 37.61398027921508,
+      "y": 41.01243853051779
+    },
+    {
+      "id": "1797759354170-av00j805gkl",
+      "monsterId": "scarecrow_goblin",
+      "x": 43.65387744475902,
+      "y": 39.827596181660404
+    },
+    {
+      "id": "1797759374538-bhoz0l612ee",
+      "monsterId": "buckethead_goblin",
+      "x": 48.40248625077289,
+      "y": 33.90338443737345
+    },
+    {
+      "id": "1797759392915-zydsdbc22lr",
+      "monsterId": "scarecrow_goblin",
+      "x": 54.02583878421036,
+      "y": 26.942435637836276
+    },
+    {
+      "id": "1797759401459-4w9169s8oje",
+      "monsterId": "buckethead_goblin",
+      "x": 51.56822545478212,
+      "y": 25.387330054960948
+    },
+    {
+      "id": "1797759407475-nw6klavfea",
+      "monsterId": "barrel_champion",
+      "x": 48.36083178756223,
+      "y": 28.127277986693667
+    },
+    {
+      "id": "1797759418732-aolzc4ztxa7",
+      "monsterId": "critter_goblin",
+      "x": 44.69523902502522,
+      "y": 25.0911194677466
+    },
+    {
+      "id": "1797759428124-tcyhde5po7b",
+      "monsterId": "critter_goblin",
+      "x": 43.57056851833773,
+      "y": 30.052646803586924
+    },
+    {
+      "id": "1797759432260-6x2t0nkp0af",
+      "monsterId": "patch_hound",
+      "x": 43.445605128705786,
+      "y": 31.16343650564073
+    },
+    {
+      "id": "1797759441645-b64jqloei8j",
+      "monsterId": "buckethead_goblin",
+      "x": 45.694946142080774,
+      "y": 34.34770031819497
+    },
+    {
+      "id": "1797759455525-bj3cf4ul6cq",
+      "monsterId": "buckethead_goblin",
+      "x": 41.90438998991181,
+      "y": 36.86549030951692
+    },
+    {
+      "id": "1797759459781-7bjad8splvk",
+      "monsterId": "critter_goblin",
+      "x": 41.654463210647926,
+      "y": 34.7179635522129
+    },
+    {
+      "id": "1797759470285-ya44dhog2t",
+      "monsterId": "buckethead_goblin",
+      "x": 39.36346773406228,
+      "y": 34.421752964998554
+    },
+    {
+      "id": "1797759474229-zzojb0pgc8",
+      "monsterId": "critter_goblin",
+      "x": 39.61339451332617,
+      "y": 32.49638414810529
+    },
+    {
+      "id": "1797759479653-vhkxolaf2",
+      "monsterId": "scarecrow_goblin",
+      "x": 38.696996322691916,
+      "y": 32.79259473531964
+    },
+    {
+      "id": "1797759484661-rkphpjuyx99",
+      "monsterId": "buckethead_goblin",
+      "x": 39.32181327085164,
+      "y": 30.052646803586924
+    },
+    {
+      "id": "1797759487758-dq7o86t1pud",
+      "monsterId": "critter_goblin",
+      "x": 39.738357902958114,
+      "y": 27.682962105872143
+    },
+    {
+      "id": "1797759505246-ew5nkgb28f",
+      "monsterId": "buckethead_goblin",
+      "x": 35.322984802629435,
+      "y": 31.533699739658665
+    },
+    {
+      "id": "1797759510934-o6g4my54yme",
+      "monsterId": "buckethead_goblin",
+      "x": 32.490481304305376,
+      "y": 34.56985825860573
+    },
+    {
+      "id": "1797759521254-j12nm8rq36",
+      "monsterId": "critter_goblin",
+      "x": 27.450291255816982,
+      "y": 35.16227943303442
+    },
+    {
+      "id": "1797759525982-j661d3kjnq",
+      "monsterId": "buckethead_goblin",
+      "x": 24.742751147124867,
+      "y": 36.05091119467747
+    },
+    {
+      "id": "1797759534775-vjvowia21om",
+      "monsterId": "barrel_champion",
+      "x": 26.20065735949754,
+      "y": 36.93954295632051
+    },
+    {
+      "id": "1797759543887-ysc6nbyw4w",
+      "monsterId": "critter_goblin",
+      "x": 34.19831429594195,
+      "y": 29.46022562915823
+    },
+    {
+      "id": "1797759548735-e4z7flnwvw",
+      "monsterId": "scarecrow_goblin",
+      "x": 35.48960265547203,
+      "y": 28.571593867515187
+    },
+    {
+      "id": "1797759554639-u11082s3o5e",
+      "monsterId": "buckethead_goblin",
+      "x": 35.947801750789154,
+      "y": 24.794908880532255
+    },
+    {
+      "id": "1797759563903-l9dg0ljj38e",
+      "monsterId": "critter_goblin",
+      "x": 31.69904650330307,
+      "y": 21.98090830199595
+    },
+    {
+      "id": "1797759570311-29j4szkh9uy",
+      "monsterId": "critter_goblin",
+      "x": 28.366689446451236,
+      "y": 22.129013595603126
+    },
+    {
+      "id": "1797759574576-q9znbhm2ov",
+      "monsterId": "scarecrow_goblin",
+      "x": 26.86712877086791,
+      "y": 21.832803008388776
+    },
+    {
+      "id": "1797759578072-t16meugb0je",
+      "monsterId": "barrel_champion",
+      "x": 25.78411272739106,
+      "y": 22.573329476424643
+    },
+    {
+      "id": "1797759582904-vki1y5z9skb",
+      "monsterId": "buckethead_goblin",
+      "x": 25.07598685281005,
+      "y": 24.35059299971073
+    },
+    {
+      "id": "1797759586784-4tda80iaei9",
+      "monsterId": "buckethead_goblin",
+      "x": 22.99326369227765,
+      "y": 23.980329765692797
+    },
+    {
+      "id": "1797759591248-259vw3g029z",
+      "monsterId": "critter_goblin",
+      "x": 23.86800741970126,
+      "y": 26.201909169800402
+    },
+    {
+      "id": "1797759620873-xyumdrltve",
+      "monsterId": "barrel_champion",
+      "x": 75.31147955578366,
+      "y": 42.217109004112615
+    },
+    {
+      "id": "1797759626305-2rzk19j5v92",
+      "monsterId": "barrel_champion",
+      "x": 60.26822573806708,
+      "y": 90.79620740270559
+    },
+    {
+      "id": "1797759628897-oxir67blv4q",
+      "monsterId": "barrel_champion",
+      "x": 74.54979581817777,
+      "y": 64.30621123761918
+    },
+    {
+      "id": "1797759654570-perk70rpbk",
+      "monsterId": "buckethead_goblin",
+      "x": 67.31353523473487,
+      "y": 30.933167804676188
+    },
+    {
+      "id": "1797759665266-ugvlt2atno",
+      "monsterId": "buckethead_goblin",
+      "x": 69.70498872880525,
+      "y": 48.21784442484237
+    },
+    {
+      "id": "1797759668146-sw3xoytsvrl",
+      "monsterId": "critter_goblin",
+      "x": 70.09703028521024,
+      "y": 49.75116251211517
+    },
+    {
+      "id": "1797759673410-aebz04fdds9",
+      "monsterId": "buckethead_goblin",
+      "x": 70.37145937469371,
+      "y": 54.00263539046251
+    },
+    {
+      "id": "1797759681226-ofxwh8zf18o",
+      "monsterId": "buckethead_goblin",
+      "x": 75.15436636283445,
+      "y": 49.19359229856142
+    },
+    {
+      "id": "1797759684771-8i2xfbsboh",
+      "monsterId": "buckethead_goblin",
+      "x": 75.74242869744194,
+      "y": 41.66639441558583
+    },
+    {
+      "id": "1797759687178-c46dc2uq839",
+      "monsterId": "critter_goblin",
+      "x": 74.01744584926003,
+      "y": 42.85123111938754
+    },
+    {
+      "id": "1797759698443-2mn4vi7hvr6",
+      "monsterId": "critter_goblin",
+      "x": 72.64530040184259,
+      "y": 37.62401036732116
+    },
+    {
+      "id": "1797759701027-jwgg4n4lvtm",
+      "monsterId": "critter_goblin",
+      "x": 72.09644222287562,
+      "y": 34.06950025591602
+    },
+    {
+      "id": "1797759702923-s4blrea1pr",
+      "monsterId": "buckethead_goblin",
+      "x": 73.19415858080957,
+      "y": 35.81190717327148
+    },
+    {
+      "id": "1797759719787-h0uc3kkfsb4",
+      "monsterId": "critter_goblin",
+      "x": 75.89924532000391,
+      "y": 54.21172422054516
+    },
+    {
+      "id": "1797759726955-l6f61p3rrhq",
+      "monsterId": "scarecrow_goblin",
+      "x": 73.42938351465256,
+      "y": 62.2964923170745
+    },
+    {
+      "id": "1797759771508-mm46i1t9jpn",
+      "monsterId": "buckethead_goblin",
+      "x": 75.35038714103695,
+      "y": 66.26918008864496
+    },
+    {
+      "id": "1797759778077-2omunrfz8c4",
+      "monsterId": "buckethead_goblin",
+      "x": 74.80152896206998,
+      "y": 70.24186786021541
+    },
+    {
+      "id": "1797759798245-v79sfnjt98",
+      "monsterId": "buckethead_goblin",
+      "x": 72.8021170244046,
+      "y": 73.79637797162056
+    },
+    {
+      "id": "1797759804437-0dur5flmi8i",
+      "monsterId": "buckethead_goblin",
+      "x": 72.72370871312359,
+      "y": 69.75399392335588
+    },
+    {
+      "id": "1797759804797-je8boxmwf2k",
+      "monsterId": "buckethead_goblin",
+      "x": 72.2924630010781,
+      "y": 66.8267503021987
+    },
+    {
+      "id": "1797759814021-0ii4oiercr7t",
+      "monsterId": "buckethead_goblin",
+      "x": 68.52886405959032,
+      "y": 69.89338647674431
+    },
+    {
+      "id": "1797759820614-734asg95mlc",
+      "monsterId": "buckethead_goblin",
+      "x": 65.98059394295795,
+      "y": 66.96614285558714
+    },
+    {
+      "id": "1797759823654-v6ekvqiqsjk",
+      "monsterId": "barrel_champion",
+      "x": 66.80388121140841,
+      "y": 68.49946094285994
+    },
+    {
+      "id": "1797759831734-1lhfj3y263w",
+      "monsterId": "critter_goblin",
+      "x": 68.09761834754484,
+      "y": 68.22067583608306
+    },
+    {
+      "id": "1797759840862-bt0kh9eybk6",
+      "monsterId": "scarecrow_goblin",
+      "x": 73.74301675977654,
+      "y": 68.63885349624837
+    },
+    {
+      "id": "1797759848399-rdq8jqya92",
+      "monsterId": "scarecrow_goblin",
+      "x": 71.54758404390866,
+      "y": 75.74787371905867
+    },
+    {
+      "id": "1797759854223-cr44qux3vaq",
+      "monsterId": "critter_goblin",
+      "x": 68.33284328138782,
+      "y": 79.02359872368693
+    },
+    {
+      "id": "1797759862039-hswkj89tjpv",
+      "monsterId": "scarecrow_goblin",
+      "x": 66.01979809859844,
+      "y": 83.69324926219957
+    },
+    {
+      "id": "1797759863407-wtm3457ucft",
+      "monsterId": "buckethead_goblin",
+      "x": 66.80388121140841,
+      "y": 83.20537532534004
+    },
+    {
+      "id": "1797759870271-tht7qxhjgx",
+      "monsterId": "buckethead_goblin",
+      "x": 66.8430853670489,
+      "y": 88.92047001426596
+    },
+    {
+      "id": "1797759880335-gnx6v62stwe",
+      "monsterId": "buckethead_goblin",
+      "x": 61.981770067627174,
+      "y": 90.94166203839829
+    },
+    {
+      "id": "1797759884583-cm9xsjnulbo",
+      "monsterId": "buckethead_goblin",
+      "x": 59.315887484073315,
+      "y": 92.1264987422
+    },
+    {
+      "id": "1797759887383-fvqlijnurq",
+      "monsterId": "scarecrow_goblin",
+      "x": 59.355091639713805,
+      "y": 91.98710618881158
+    },
+    {
+      "id": "1797759890159-ez4oykyobel",
+      "monsterId": "critter_goblin",
+      "x": 60.21758306380476,
+      "y": 91.15075086848094
+    },
+    {
+      "id": "1797759911472-s7g4fv64kge",
+      "monsterId": "critter_goblin",
+      "x": 65.90218563167696,
+      "y": 74.63273329195117
+    },
+    {
+      "id": "1797759915568-vikkcp31stq",
+      "monsterId": "critter_goblin",
+      "x": 64.45163187297854,
+      "y": 70.45095669029806
+    },
+    {
+      "id": "1797759950369-flevcf50m0w",
+      "monsterId": "scarecrow_goblin",
+      "x": 72.24559503478152,
+      "y": 66.890882835738
+    },
+    {
+      "id": "1797759966289-nekjg284h8m",
+      "monsterId": "scarecrow_goblin",
+      "x": 72.334458005304,
+      "y": 71.15633832368586
+    },
+    {
+      "id": "1797759975930-wlt1vaw41x",
+      "monsterId": "critter_goblin",
+      "x": 73.04536176948389,
+      "y": 64.60017525887712
+    },
+    {
+      "id": "1797760026739-2lrl5cgynzx",
+      "monsterId": "barrel_champion",
+      "x": 65.91410838505436,
+      "y": 87.89595482736277
+    },
+    {
+      "id": "1797760056900-tt9hkf39jqf",
+      "monsterId": "scarecrow_goblin",
+      "x": 44.85885481752059,
+      "y": 46.92252919396183
+    },
+    {
+      "id": "1797760057340-xxpfjprxf3",
+      "monsterId": "scarecrow_goblin",
+      "x": 46.601941747572816,
+      "y": 48.83651381372828
+    },
+    {
+      "id": "1797760057692-drq2hwqch7s",
+      "monsterId": "scarecrow_goblin",
+      "x": 44.91012208016919,
+      "y": 50.65935630874395
+    },
+    {
+      "id": "1797760063700-prwsj0u1fr",
+      "monsterId": "scarecrow_goblin",
+      "x": 44.60251850427761,
+      "y": 23.499003133010536
+    },
+    {
+      "id": "1797760064212-jn1l0z7bpoe",
+      "monsterId": "scarecrow_goblin",
+      "x": 49.67797750648851,
+      "y": 26.32440900028482
+    },
+    {
+      "id": "1797760072557-yf1a75u3dwd",
+      "monsterId": "scarecrow_goblin",
+      "x": 24.50575154602839,
+      "y": 35.89433209911706
+    },
+    {
+      "id": "1797760072876-20rlsovxud4",
+      "monsterId": "scarecrow_goblin",
+      "x": 26.30010573872921,
+      "y": 38.35516946738821
+    },
+    {
+      "id": "1797760073660-xcwnv1y76ck",
+      "monsterId": "scarecrow_goblin",
+      "x": 29.37614149764491,
+      "y": 32.52207348333808
+    },
+    {
+      "id": "1797760075028-yn05eab028j",
+      "monsterId": "scarecrow_goblin",
+      "x": 31.580633791534495,
+      "y": 20.582455140985477
+    },
+    {
+      "id": "1797760083124-q50yw23n57",
+      "monsterId": "patch_hound",
+      "x": 38.044327195098674,
+      "y": 53.10325676113485
+    }
+  ]
+}

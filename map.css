@@ -10,9 +10,13 @@ body.mapBody::before,body.mapBody::after{content:none}
 .mapStage{margin-inline:auto}
 
 .monsterSizeControl{display:block;margin:15px 0 5px;font-size:13px}.monsterSizeControl output{float:right;color:#8b5d3f}.monsterSizeControl input{display:block;width:100%;height:auto;margin:8px 0 0;padding:0;box-shadow:none;accent-color:#855636}
+.markerSizeControls{margin:15px 0 5px}.markerSizeControls>strong{font-size:13px}.markerSizeControls .monsterSizeControl{margin:8px 0}
 .monsterChoice em{font-size:11px;font-style:normal;font-weight:600;color:#765137;white-space:nowrap}
 .mapToolbar{flex-wrap:wrap}.mapToolbarControls{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap;margin-left:auto}.mapToolbarControls label{margin-left:0}.mapToolbarControls select{width:170px;height:34px;margin:0;padding:0 8px;font-size:13px}
 .mapMarker,.mapMarker:hover,.mapMarker:active{border:0;border-radius:0;background:transparent;box-shadow:none;outline:0}
+.mapMarker.isMiniBoss{width:var(--boss-marker-size,78px);height:var(--boss-marker-size,78px)}
+.mapMarker.isElite{width:var(--elite-marker-size,62px);height:var(--elite-marker-size,62px)}
+.mapStage.isPlacing .mapMarker{pointer-events:none}
 .mapMarker img{filter:drop-shadow(1px 0 0 #fff5df) drop-shadow(-1px 0 0 #fff5df) drop-shadow(0 1px 0 #fff5df) drop-shadow(0 -1px 0 #fff5df) drop-shadow(0 2px 2px #000a)}
 .mapBody[data-map-editor="true"] .mapMarker:hover img,.mapBody[data-map-editor="true"] .mapMarker.isSelected img,.mapBody[data-map-editor="true"] .mapMarker:focus-visible img{filter:drop-shadow(1px 0 0 #ffe08a) drop-shadow(-1px 0 0 #ffe08a) drop-shadow(0 1px 0 #ffe08a) drop-shadow(0 -1px 0 #ffe08a) drop-shadow(0 0 7px #ffd666)}
 .mapBody:not([data-map-editor="true"]) .mapMarker{pointer-events:none;cursor:default}

@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e8cc9f">
+  <style>html,body{background:#efd6ad}</style>
   <title>Goblin Junkyard Map · The Portal</title>
   <link rel="stylesheet" href="./style.css?v=20260925-sticky-nav">
-  <link rel="stylesheet" href="./map.css?v=20261211-map-controls">
+  <link rel="stylesheet" href="./map.css?v=marker-size-groups-1">
   <link rel="stylesheet" href="./sticky-nav.css?v=20261212-compact">
 </head>
 <body class="mapBody">
-  <nav class="stickyNav" aria-label="เมนูหลัก">
-  <div class="stickyNavInner">
+  <nav class="stickyNav" aria-label="เมนูหลัก"><div class="stickyNavInner">
     <a class="stickyBrand" href="./index.html"><span>✦</span><strong>THE PORTAL</strong></a>
     <div class="stickyLinks">
       <a href="./index.html#playerSection"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 20c.4-4 2.7-6 7-6s6.6 2 7 6M4 10l2-5 2 2M20 10l-2-5-2 2"/></svg></span><span>Player</span></a>
@@ -20,8 +21,7 @@
       <a href="./map.html" aria-current="page"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/><circle cx="13" cy="10" r="1.5"/></svg></span><span>Map</span></a>
       <a href="./index.html#tutorial"><span class="navIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.3-2.5 4M12 18h.01"/></svg></span><span>วิธีใช้</span></a>
     </div>
-  </div>
-</nav>
+  </div></nav>
   <main class="mapPage">
     <header class="mapTitle"><p class="eyebrow">THE PORTAL · MAP</p><h1 id="mapTitle">Goblin Junkyard</h1><p id="mapLevel">Lv.10 - 28</p></header>
     <div class="mapLayout">
@@ -34,7 +34,11 @@
         <div id="editingControls" hidden>
         <div class="sectionTitle editTitle"><span class="num">02</span><h2>จัดตำแหน่ง</h2></div>
         <p class="mapHelp">เลือกมอนสเตอร์แล้วกด “เพิ่มจุด” จากนั้นคลิกบนแผนที่ ลากภาพเพื่อย้ายตำแหน่ง</p>
-        <label class="monsterSizeControl" for="monsterSize">ขนาดภาพมอนสเตอร์ <output id="monsterSizeValue">30 px</output><input id="monsterSize" type="range" min="16" max="72" step="2" value="30"></label>
+        <div class="markerSizeControls"><strong>ขนาดภาพมอนสเตอร์</strong>
+          <label class="monsterSizeControl" for="normalSize">ปกติ <output id="normalSizeValue">30 px</output><input id="normalSize" type="range" min="16" max="72" step="1" value="30"></label>
+          <label class="monsterSizeControl" for="eliteSize">Elite <output id="eliteSizeValue">36 px</output><input id="eliteSize" type="range" min="16" max="108" step="1" value="36"></label>
+          <label class="monsterSizeControl" for="miniBossSize">Mini Boss <output id="miniBossSizeValue">45 px</output><input id="miniBossSize" type="range" min="16" max="108" step="1" value="45"></label>
+        </div>
         <button id="addMarker" type="button" disabled>เพิ่มจุด</button>
         <button id="removeMarker" type="button" class="secondaryButton" disabled>ลบจุดที่เลือก</button>
         <p id="mapStatus" class="mapStatus" role="status" aria-live="polite">ยังไม่มีจุดที่จัดวาง</p>
@@ -48,6 +52,6 @@
       </section>
     </div>
   </main>
-  <script type="module" src="./map.js?v=20261211-map-controls"></script>
+  <script type="module" src="./map.js?v=all-map-positions-1"></script>
 </body>
 </html>
