@@ -1,5 +1,5 @@
 import {MONSTER_CATEGORIES, FOREST_MONSTER_CATEGORIES, MONSTERS} from './target-data.js';
-import {DEFAULT_MARKERS,COGTOWN_MARKERS,FOREST_MARKERS} from './map-positions.js';
+import {DEFAULT_MARKERS,COGTOWN_MARKERS,FOREST_MARKERS} from './map-positions.js?v=all-map-positions-1';
 
 const STORAGE_KEYS={
   goblin_junkyard:'portal-map-goblin-junkyard-v1',
