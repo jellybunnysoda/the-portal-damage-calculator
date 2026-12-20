@@ -1,5 +1,5 @@
 import {MONSTER_CATEGORIES, FOREST_MONSTER_CATEGORIES, MONSTERS} from './target-data.js';
-import {DEFAULT_MARKERS,COGTOWN_MARKERS,FOREST_MARKERS} from './map-positions.js?v=all-map-positions-1';
+import {DEFAULT_MARKERS,COGTOWN_MARKERS,FOREST_MARKERS,MAP_MARKER_SIZES} from './map-positions.js?v=marker-sizes-1';
 
 const STORAGE_KEYS={
   goblin_junkyard:'portal-map-goblin-junkyard-v1',
@@ -24,7 +24,6 @@ const SIZE_KEYS={
     miniBoss:'portal-map-enchanted-forest-mini-boss-size-v1'
   }
 };
-const DEFAULT_MARKER_SIZES={goblin_junkyard:30,cogtown:36,enchanted_forest:42};
 const SIZE_INPUTS={normal:['normalSize','normalSizeValue'],elite:['eliteSize','eliteSizeValue'],miniBoss:['miniBossSize','miniBossSizeValue']};
 const goblinMonsterIds=MONSTER_CATEGORIES.flatMap(category=>category.monsters.map(([id])=>id))
   .filter(id=>id!=='junk_king'&&id!=='lycaros');
@@ -88,8 +87,8 @@ let activeMonster=null;
 let selectedMarker=null;
 let placing=false;
 let zoom=1;
-const markerSizes=Object.fromEntries(Object.entries(DEFAULT_MARKER_SIZES).map(([id,size])=>
-  [id,{normal:size,elite:Math.round(size*1.2),miniBoss:Math.round(size*1.5)}]));
+const markerSizes=Object.fromEntries(Object.entries(MAP_MARKER_SIZES).map(([id,sizes])=>
+  [id,{...sizes}]));
 let spaceHeld=false;
 let panning=false;
 let suppressClick=false;
@@ -98,12 +97,13 @@ let panY=0;
 
 for(const [mapId,keys] of Object.entries(SIZE_KEYS)){
   try {
-    const normal=Number(localStorage.getItem(keys.normal));
-    if(Number.isFinite(normal)&&normal>=16&&normal<=72) markerSizes[mapId].normal=normal;
-    for(const [group,factor] of [['elite',1.2],['miniBoss',1.5]]){
-      const saved=Number(localStorage.getItem(keys[group]));
-      markerSizes[mapId][group]=Number.isFinite(saved)&&saved>=16&&saved<=108
-        ? saved : Math.round(markerSizes[mapId].normal*factor);
+    if(!editable) continue;
+    for(const group of ['normal','elite','miniBoss']){
+      const value=localStorage.getItem(keys[group]);
+      if(value===null) continue;
+      const saved=Number(value);
+      const max=group==='normal'?72:108;
+      if(Number.isInteger(saved)&&saved>=16&&saved<=max) markerSizes[mapId][group]=saved;
     }
   } catch { /* Size remains adjustable when storage is unavailable. */ }
 }
@@ -114,6 +114,12 @@ function syncSizeControls(){
     $(inputId).value=String(sizes[group]);
     $(outputId).value=`${sizes[group]} px`;
   }
+}
+
+function validMarkerSizes(sizes){
+  return sizes&&Number.isInteger(sizes.normal)&&sizes.normal>=16&&sizes.normal<=72&&
+    Number.isInteger(sizes.elite)&&sizes.elite>=16&&sizes.elite<=108&&
+    Number.isInteger(sizes.miniBoss)&&sizes.miniBoss>=16&&sizes.miniBoss<=108;
 }
 
 function validMarker(item,mapId=activeMapId){
@@ -383,7 +389,7 @@ window.addEventListener('resize',updateStageSize);
 
 $('exportMarkers').addEventListener('click',()=>{
   const map=MAPS[activeMapId];
-  const data={map:activeMapId,imageSize:{width:map.width,height:map.height},markers};
+  const data={map:activeMapId,imageSize:{width:map.width,height:map.height},markerSizes:{...markerSizes[activeMapId]},markers};
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   const link=document.createElement('a');link.href=url;link.download=`${activeMapId.replaceAll('_','')}-monster-positions.json`;link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -394,6 +400,13 @@ $('importMarkers').addEventListener('change',async event=>{
     const data=JSON.parse(await file.text());
     if(data.map!==activeMapId||!Array.isArray(data.markers)||!data.markers.every(item=>validMarker(item,activeMapId))) throw new Error('invalid');
     markers=normalizeMarkers(data.markers,activeMapId);
+    if(validMarkerSizes(data.markerSizes)){
+      markerSizes[activeMapId]={...data.markerSizes};
+      syncSizeControls();updateStageSize();
+      for(const [group,key] of Object.entries(SIZE_KEYS[activeMapId])){
+        try { localStorage.setItem(key,String(data.markerSizes[group])); } catch { /* Keep sizes for this visit. */ }
+      }
+    }
     selectedMarker=null;placing=false;persist();render();
   } catch { status.textContent='ไฟล์ตำแหน่งไม่ถูกต้อง'; }
   event.target.value='';

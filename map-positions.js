@@ -4191,3 +4191,21 @@ export const FOREST_MARKERS = Object.freeze([
     "y": 20.500859009568238
   }
 ]);
+
+export const MAP_MARKER_SIZES = Object.freeze({
+  "goblin_junkyard": {
+    "normal": 30,
+    "elite": 45,
+    "miniBoss": 60
+  },
+  "cogtown": {
+    "normal": 36,
+    "elite": 54,
+    "miniBoss": 72
+  },
+  "enchanted_forest": {
+    "normal": 42,
+    "elite": 63,
+    "miniBoss": 84
+  }
+});

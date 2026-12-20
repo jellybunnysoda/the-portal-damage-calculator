@@ -4,6 +4,7 @@
     "width": 4096,
     "height": 2304
   },
+  "markerSizes": { "normal": 30, "elite": 45, "miniBoss": 60 },
   "markers": [
     {
       "id": "1797006321936-4d3ruyt15ob",
